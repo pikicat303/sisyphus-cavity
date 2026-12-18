@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sisyphus cavity</title>
-<meta name="claude:search" content="An interactive audio-visual website for an experimental VJ and new-media brand called Sisyphus cavity. It opens with an animated title, One must imagine Sisyphus happy, over a thermal-contour WebGL field, and a 3D decayed tooth, modelled from a photo, spins 360 degrees and keeps tumbling down as you scroll; touching it with the cursor knocks it to the screen edge. Pixel-block collage poster style with outline mono type, mint and aqua blocks, a show index, a live console with hardware-style faders, pads, keyboard and MIDI, a manifesto and a booking form.">
+<meta name="claude:search" content="An interactive audio-visual website for an experimental VJ and new-media brand called Sisyphus cavity. It opens with an animated title, One must imagine Sisyphus happy, over a thermal-contour WebGL field, and a 3D decayed tooth, modelled from a photo, spins 360 degrees and keeps tumbling down as you scroll; touching it with the cursor knocks it to the screen edge. Pixel-block collage poster style with outline mono type, mint and aqua blocks, a show index, a live console with hardware-style faders over a live thermal field, material and colour pads, keyboard and MIDI, a manifesto and a booking form.">
 <link rel="stylesheet" href="https://use.typekit.net/rvp8iql.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700;800&family=Noto+Sans:wght@400;900&display=swap" rel="stylesheet">
@@ -95,17 +95,30 @@ input[type=range]::-moz-range-track{height:2px;background:#888}
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:28px;margin-top:-13px;background:var(--aqua);border:0}
 input[type=range]::-moz-range-thumb{width:16px;height:28px;background:var(--aqua);border:0;border-radius:0}
 input[type=range]:focus-visible::-webkit-slider-thumb{background:var(--lime)}
+#live{position:relative;overflow:hidden;--c1:#2F6FDC;--c2:#F3A3D6;--c3:#E5402B;--c4:#F28A3C;--c5:#DCF7D6}
+#lfx{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:0;pointer-events:none}
+#live .wrap{position:relative;z-index:1}
+#live h2 small{background:rgba(10,10,10,.8);padding:8px 10px;max-width:70ch}
+#live .midi{text-shadow:0 1px 3px #000,0 0 8px #000}
+.padh b{color:var(--paper)}
+.fd label,.fd output{background:rgba(10,10,10,.78);padding:5px 0}
+#live table{background:rgba(10,10,10,.82)}
+.pad{background:rgba(10,10,10,.55)}
+.pad i{font:700 11px/1.2 var(--mono);font-style:normal;color:var(--paper);text-align:left}
+.pad.sel{box-shadow:inset 0 0 0 4px currentColor;color:var(--paper)}
+.pad.sel::after{content:"●";position:absolute;right:10px;top:8px;font-size:12px}
+.pad{position:relative}
+.padh{display:flex;justify-content:space-between;font:12px/1.3 var(--mono);color:#bdbdb6;margin:0 0 8px;text-shadow:0 1px 3px #000}
 .faders{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,2vw,18px)}
 .fd{display:grid;grid-template-rows:auto 1fr auto;gap:10px;font:13px/1.2 var(--mono);text-align:center;--v:.5}
 .fd label{display:block}
 .fd label span{display:block;color:#bdbdb6;font-size:11px;margin-top:3px}
-.fb{position:relative;height:clamp(220px,32vh,300px);border:2px solid #2a2a27;background:#121211;touch-action:none;cursor:ns-resize;overflow:hidden}
+.fb{position:relative;height:clamp(220px,32vh,300px);border:2px solid #2a2a27;background:rgba(18,18,17,.88);touch-action:none;cursor:ns-resize;overflow:hidden}
 .fb:has(input:focus-visible){border-color:var(--lime)}
 /* scale ticks */
 .fb::before{content:"";position:absolute;inset:12px 0;background:repeating-linear-gradient(to top,#4a4a45 0 1px,transparent 1px 10%) 0 0/28% 100% no-repeat,repeating-linear-gradient(to top,#4a4a45 0 1px,transparent 1px 10%) 100% 0/28% 100% no-repeat}
 /* LED meter: thermal colours, cut into pixel segments */
-.lit{position:absolute;left:50%;bottom:12px;width:30%;translate:-50% 0;height:calc((100% - 24px)*var(--v));background:linear-gradient(to top,var(--blue),var(--pink) 35%,var(--red) 62%,var(--orange) 80%,var(--lime)) 0 100%/100% calc(var(--fh,250px)) no-repeat;-webkit-mask:repeating-linear-gradient(to top,#000 0 6px,transparent 6px 9px);mask:repeating-linear-gradient(to top,#000 0 6px,transparent 6px 9px);transition:height .12s steps(6)}
-.fd:nth-child(even) .lit{background-image:linear-gradient(to top,#2fcfb4,var(--aqua) 45%,var(--mint) 75%,var(--lime))}
+.lit{position:absolute;left:50%;bottom:12px;width:30%;translate:-50% 0;height:calc((100% - 24px)*var(--v));background:linear-gradient(to top,var(--c1),var(--c2) 35%,var(--c3) 62%,var(--c4) 80%,var(--c5)) 0 100%/100% calc(var(--fh,250px)) no-repeat;-webkit-mask:repeating-linear-gradient(to top,#000 0 6px,transparent 6px 9px);mask:repeating-linear-gradient(to top,#000 0 6px,transparent 6px 9px);transition:height .12s steps(6)}
 .rail{position:absolute;left:50%;top:12px;bottom:12px;width:4px;translate:-50% 0;background:#000;box-shadow:0 0 0 1px #333}
 .peak{position:absolute;left:30%;right:30%;height:2px;background:var(--paper);bottom:calc(12px + (100% - 24px)*var(--pk,.5));opacity:.7;transition:bottom .6s ease-out}
 .cap{position:absolute;left:18%;right:18%;height:34px;bottom:calc(12px + (100% - 24px)*var(--v) - 17px);background:linear-gradient(#e9e9e4,#bdbdb6);border:2px solid var(--ink);box-shadow:0 4px 0 #000;transition:bottom .12s,box-shadow .2s,background .2s}
@@ -235,6 +248,7 @@ footer{background:var(--ink);padding:28px max(5vw,16px);display:flex;flex-wrap:w
   </section>
 
   <section class="band panel dark" id="live">
+    <canvas id="lfx" aria-hidden="true"></canvas>
     <div class="wrap">
       <h2><span>Live</span><small>Live console. Play it with the mouse, the keyboard (A–K to hit, 1–5 to switch pieces) or a MIDI controller. The mapping is shared with the TouchDesigner system, so one controller drives both at once.</small></h2>
       <div class="console">
@@ -243,7 +257,7 @@ footer{background:var(--ink);padding:28px max(5vw,16px);display:flex;flex-wrap:w
           <div class="midi"><span class="dot" id="mdot"></span><span id="midiTxt">MIDI: not connected</span><br>
             <button class="btn" id="midiBtn" type="button" style="margin-top:12px">CONNECT MIDI CONTROLLER</button></div>
         </div>
-        <div><div class="pads" id="pads"></div></div>
+        <div><p class="padh"><span>A S D F · MATERIAL <b id="matN">CONTOUR</b></span><span>G H J K · COLOR <b id="palN">THERMAL</b></span></p><div class="pads" id="pads"></div></div>
       </div>
       <div class="scroll"><table>
         <thead><tr><th>Control</th><th>MIDI (ch1)</th><th>Website</th><th>TouchDesigner</th></tr></thead>
@@ -310,7 +324,7 @@ const CTRL=[{k:'K1',cc:16,zh:'SPEED'},{k:'K2',cc:17,zh:'DENSITY'},{k:'K3',cc:18,
 const KEYS='ASDFGHJK';
 const $=id=>document.getElementById(id);
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const st={p:SHOWS[0].p.slice(),cur:SHOWS[0].p.slice(),scene:0,flash:0,low:0,lvl:0,mx:.6,my:.5,bpm:118,audio:false,fall:-1};
+const st={p:SHOWS[0].p.slice(),cur:SHOWS[0].p.slice(),scene:0,flash:0,low:0,lvl:0,mx:.6,my:.5,bpm:118,audio:false,fall:-1,mat:0,pal:0,lpulse:0};
 
 /* ---- seeded random + pixel blocks ---- */
 let seed=17;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
@@ -357,7 +371,10 @@ runIntro();
 /* ---- UI ---- */
 $('shows').innerHTML=SHOWS.map((s,i)=>`<li><button type="button" data-i="${i}"><span class="code">${s.code}</span><span class="tt">${s.en}<span>${s.zh}</span></span><span class="meta fmt">${s.fmt}</span><span class="meta">${s.dur}</span></button></li>`).join('');
 $('sliders').innerHTML=CTRL.map((c,i)=>`<div class="fd" id="fd${i}"><label for="cc${i}">${c.k}<span>${c.zh}</span><span>CC${c.cc}</span></label><div class="fb" data-i="${i}"><div class="lit"></div><div class="rail"></div><div class="peak"></div><div class="cap"></div><input type="range" id="cc${i}" min="0" max="127" step="1" aria-orientation="vertical"></div><output id="o${i}"></output></div>`).join('');
-$('pads').innerHTML=KEYS.split('').map((k,i)=>`<button type="button" class="pad" data-i="${i}"><span>NOTE ${36+i}</span><b>${k}</b></button>`).join('');
+const MATS=['CONTOUR','BLOB','PIXEL','SCAN'],PALS=['THERMAL','INVERSE','COLD','ACID'];
+/* palette ramps, cold to hot: c1..c5 (black sits under c1) */
+const PALC=[['#2F6FDC','#F3A3D6','#E5402B','#F28A3C','#DCF7D6'],['#DCF7D6','#F28A3C','#E5402B','#F3A3D6','#2F6FDC'],['#1b2a8a','#2F6FDC','#5CF2D6','#bdf7ff','#ffffff'],['#F3A3D6','#9b5cf2','#5CF2D6','#7CFF3A','#f4ff7a']];
+$('pads').innerHTML=KEYS.split('').map((k,i)=>`<button type="button" class="pad" data-i="${i}" aria-pressed="false"><span>NOTE ${36+i}</span><i>${i<4?'MAT · '+MATS[i]:'COL · '+PALS[i-4]}</i><b>${k}</b></button>`).join('');
 function syncUI(){
   CTRL.forEach((c,i)=>{const v=st.p[i];$('cc'+i).value=Math.round(v*127);fader(i,v);$('o'+i).textContent=Math.round(v*127);$('h'+i).textContent=v.toFixed(2);$('m'+i).style.width=(v*100)+'%'});
   st.bpm=Math.round(70+st.p[0]*100);$('hBpm').textContent=st.bpm;
@@ -438,12 +455,19 @@ function setSound(on){
 }
 $('snd').addEventListener('click',()=>setSound(!st.audio));
 $('enter').addEventListener('click',()=>{setSound(true);st.flash=1;$('enter').textContent='■ PUSHING'});
-$('pads').addEventListener('pointerdown',e=>{const b=e.target.closest('.pad');if(b){if(!st.audio)setSound(true);hit(+b.dataset.i)}});
+$('pads').addEventListener('pointerdown',e=>{const b=e.target.closest('.pad');if(b){if(!st.audio)setSound(true);hit(+b.dataset.i);sel(+b.dataset.i)}});
+function sel(i){
+  if(i<4)st.mat=i;else st.pal=i-4;
+  document.querySelectorAll('.pad').forEach((b,j)=>{const on=j<4?j===st.mat:j-4===st.pal;b.classList.toggle('sel',on);b.setAttribute('aria-pressed',on)});
+  $('matN').textContent=MATS[st.mat];$('palN').textContent=PALS[st.pal];
+  const L=$('live');PALC[st.pal].forEach((c,k)=>L.style.setProperty('--c'+(k+1),c));
+  st.lpulse=1;
+}
 function padFlash(i){const b=document.querySelectorAll('.pad')[i];if(!b)return;b.classList.add('hit');setTimeout(()=>b.classList.remove('hit'),120)}
 addEventListener('keydown',e=>{
-  if(!introDone||e.target.closest('input,textarea,select'))return;
+  if(!introDone||e.target.closest('input:not([type=range]),textarea,select'))return;
   const k=e.key.toUpperCase(),i=KEYS.indexOf(k);
-  if(i>=0&&!e.repeat){if(!st.audio)setSound(true);hit(i);padFlash(i)}
+  if(i>=0&&!e.repeat){if(!st.audio)setSound(true);hit(i);padFlash(i);sel(i)}
   if(k>='1'&&k<='5')setShow(+k-1);
 });
 addEventListener('pointermove',e=>{st.mx=e.clientX/innerWidth;st.my=1-e.clientY/innerHeight});
@@ -456,7 +480,7 @@ function onMidi(m){
     if(ci>=0){st.p[ci]=d2/127;syncUI()}
     else if(d1>=32&&d1<=35&&d2>0)setShow([0,3,2,1][d1-32]);
     else if(d1===64&&d2>0)st.flash=1;
-  }else if(cmd===0x90&&d2>0){const i=(d1-36+64)%8;hit(i);padFlash(i)}
+  }else if(cmd===0x90&&d2>0){const i=(d1-36+64)%8;hit(i);padFlash(i);sel(i)}
   $('hMidi').textContent=(cmd===0xb0?'CC':'N')+d1+' '+d2;
 }
 $('midiBtn').addEventListener('click',async()=>{
@@ -632,7 +656,7 @@ function frame(now){
   if(an&&st.audio){an.getByteFrequencyData(fd);for(let i=0;i<6;i++)low+=fd[i];low/=6*255;for(let i=0;i<64;i++)lvl+=fd[i];lvl/=64*255}
   else{const beat=(t*2)%1;low=Math.pow(1-beat,6)*.25;lvl=.2+.08*Math.sin(t)}
   st.low+=(low-st.low)*.35;st.lvl+=(lvl-st.lvl)*.2;st.flash*=RM?.8:.9;
-  schedule();placeTooth(now);
+  schedule();placeTooth(now);if(LF)LF(now);
   if(gl){
     gl.uniform2f(U.R,cv.width,cv.height);gl.uniform2f(U.M,st.mx,st.my);gl.uniform1f(U.T,t);gl.uniform1f(U.L,st.lvl);gl.uniform1f(U.B,RM?st.low*.3:st.low);gl.uniform1f(U.F,st.flash);
     gl.uniform1f(U.DEN,st.cur[1]);gl.uniform1f(U.WRP,RM?st.cur[2]*.3:st.cur[2]);gl.uniform1f(U.COL,st.cur[3]);gl.uniform1f(U.MODE,st.scene);
@@ -641,6 +665,53 @@ function frame(now){
   $('hLow').textContent=st.low.toFixed(2);$('mLow').style.width=Math.min(100,st.low*140)+'%';
   requestAnimationFrame(frame);
 }
+/* ---- LIVE section: thermal field on the black background, driven by K1-K4, materials A-D, palettes G-K ---- */
+const LF=(()=>{
+  const c=$('lfx'),g=c.getContext('webgl',{antialias:false,premultipliedAlpha:false});if(!g)return null;
+  const fs=`precision highp float;
+uniform vec2 R;uniform float T,K1,K2,K3,K4,MAT,PUL;uniform vec3 P1,P2,P3,P4,P5;
+float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<5;i++){v+=a*n(p);p=p*2.03+vec2(1.7,9.2);a*=.5;}return v;}
+float heat(vec2 p,float t){vec2 q=vec2(fbm(p+t*.07),fbm(p+vec2(5.2,1.3)-t*.05));float v=fbm(p+q*(.6+K3*3.));return smoothstep(.25,.85,v+.12*sin(t*.7+p.x));}
+vec3 ramp(float x){x=clamp(x,0.,1.);
+  vec3 c=mix(vec3(0.),P1,smoothstep(.30,.42,x));c=mix(c,P2,smoothstep(.42,.55,x));c=mix(c,P3,smoothstep(.55,.68,x));c=mix(c,P4,smoothstep(.68,.80,x));return mix(c,P5,smoothstep(.82,.95,x));}
+void main(){
+  vec2 uv=gl_FragCoord.xy/R,a=vec2(R.x/R.y,1.);float t=T;
+  float sc=1.4+K2*5.;vec2 p=uv*a*sc;
+  float m=MAT;float v;
+  if(m<.5){v=heat(p,t);float b=floor(v*9.)/9.;float e=abs(fract(v*9.)-.5);v=mix(b,v,.25);v+=.25*smoothstep(.06,0.,e)*step(.35,v);}
+  else if(m<1.5){v=heat(p*.7,t);v=pow(v,.8);float hole=length(fract(p*.9+.5)-.5);v-= .6*smoothstep(.12,.08,hole)*step(.55,v);v+=.15*smoothstep(.5,.62,v)*(1.-smoothstep(.62,.9,v));}
+  else if(m<2.5){float px=mix(14.,42.,1.-K2);vec2 cell=floor(gl_FragCoord.xy/px);vec2 cp=(cell*px+px*.5)/R*a*sc;v=floor(heat(cp,t)*6.)/6.;vec2 f=fract(gl_FragCoord.xy/px);v*=step(.06,f.x)*step(.06,f.y);}
+  else{v=heat(p,t);float rows=R.y/(4.+6.*(1.-K2));float ln=fract(uv.y*rows);float dot=length(fract(gl_FragCoord.xy/9.)-.5);v*=step(.35,ln);v*=smoothstep(v*.62+.05,v*.62,dot)*1.2+.15;}
+  v=clamp(v+PUL*.25*fbm(p*3.+t),0.,1.);
+  vec3 col=ramp(v);
+  float gray=dot(col,vec3(.3,.59,.11));col=mix(vec3(gray),col,K4);
+  col*=.82;
+  gl_FragColor=vec4(col,1.);
+}`;
+  const sh=(t,src)=>{const o=g.createShader(t);g.shaderSource(o,src);g.compileShader(o);return o};
+  const pr=g.createProgram();g.attachShader(pr,sh(g.VERTEX_SHADER,'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}'));g.attachShader(pr,sh(g.FRAGMENT_SHADER,fs));g.linkProgram(pr);
+  if(!g.getProgramParameter(pr,g.LINK_STATUS))return null;
+  g.useProgram(pr);const b=g.createBuffer();g.bindBuffer(g.ARRAY_BUFFER,b);g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),g.STATIC_DRAW);
+  const al=g.getAttribLocation(pr,'a');g.enableVertexAttribArray(al);g.vertexAttribPointer(al,2,g.FLOAT,false,0,0);
+  const U={};['R','T','K1','K2','K3','K4','MAT','PUL','P1','P2','P3','P4','P5'].forEach(k=>U[k]=g.getUniformLocation(pr,k));
+  const hex=x=>[1,3,5].map(i=>parseInt(x.slice(i,i+2),16)/255);
+  let vis=false,lt=0,last=0;
+  new IntersectionObserver(es=>{vis=es[0].isIntersecting}).observe($('live'));
+  const size=()=>{const r=c.getBoundingClientRect(),s=Math.min(devicePixelRatio||1,1.5)*.6;c.width=Math.max(1,Math.round(r.width*s));c.height=Math.max(1,Math.round(r.height*s));g.viewport(0,0,c.width,c.height)};
+  size();new ResizeObserver(size).observe($('live'));
+  return now=>{
+    const dt=Math.min(.05,(now-(last||now))/1000);last=now;if(!vis)return;
+    lt+=dt*(RM?.05:(.1+st.cur[0]*1.6));st.lpulse*=.9;
+    g.uniform2f(U.R,c.width,c.height);g.uniform1f(U.T,lt);
+    g.uniform1f(U.K1,st.cur[0]);g.uniform1f(U.K2,st.cur[1]);g.uniform1f(U.K3,st.cur[2]);g.uniform1f(U.K4,st.cur[3]);
+    g.uniform1f(U.MAT,st.mat);g.uniform1f(U.PUL,Math.max(st.lpulse,st.flash*.5));
+    PALC[st.pal].forEach((x,k)=>g.uniform3fv(U['P'+(k+1)],hex(x)));
+    g.drawArrays(g.TRIANGLES,0,3);
+  };
+})();
+sel(0);sel(4);
 setShow(0);st.flash=0;requestAnimationFrame(frame);
 }
 </script>
