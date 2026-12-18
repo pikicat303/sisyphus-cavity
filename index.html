@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-Hant">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -7,20 +7,20 @@
 <meta name="claude:search" content="An interactive audio-visual website for an experimental VJ and new-media brand called Sisyphus cavity. It opens with an animated title, One must imagine Sisyphus happy, over a thermal-contour WebGL field, and a 3D decayed tooth, modelled from a photo, spins 360 degrees and keeps tumbling down as you scroll; touching it with the cursor knocks it to the screen edge. Pixel-block collage poster style with outline mono type, mint and aqua blocks, a show index, a live console for sliders, pads, keyboard and MIDI, a manifesto and a booking form.">
 <link rel="stylesheet" href="https://use.typekit.net/rvp8iql.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700;800&family=Noto+Sans+TC:wght@400;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700;800&family=Noto+Sans:wght@400;900&display=swap" rel="stylesheet">
 <style>
 /* VOICE occasion: an exhibition poster for an absurdist audio-visual act, playful and uneasy
    IDEA a crumpled collage poster about Sisyphus: thermal blobs, pixel blocks, outline type; the tooth is the boulder that keeps falling
    PICTURE full-bleed WebGL thermal-contour field + aqua pixel-block layer + a falling decayed tooth driven by scroll
    COLOUR crumpled PAPER #F4F4F1, INK #0A0A0A, MINT #DCF7D6, AQUA #5CF2D6, LIME #7CFF3A, thermal BLUE #2F6FDC PINK #F3A3D6 RED #E5402B ORANGE #F28A3C
-   TYPE Slight Chance Mono (installed locally by the owner) with JetBrains Mono fallback; Noto Sans TC for Chinese
+   TYPE Slight Chance Mono (installed locally by the owner) with JetBrains Mono fallback; Noto Sans for body copy
    LAYOUT laptop: headline stacked left over the field, HUD bottom-right, tooth falling right of centre; phone: stacked */
 :root{color-scheme:light;--paper:#F4F4F1;--ink:#0A0A0A;--mint:#DCF7D6;--aqua:#5CF2D6;--lime:#7CFF3A;--blue:#2F6FDC;--pink:#F3A3D6;--red:#E5402B;--orange:#F28A3C;--mut:#4d4d48;
 --mono:"Slight Chance Mono","SlightChanceMono","slight-chance-mono","JetBrains Mono",ui-monospace,monospace;
 --crumple:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='700' height='700'><filter id='f'><feTurbulence type='fractalNoise' baseFrequency='.011' numOctaves='5' seed='17'/><feDiffuseLighting lighting-color='%23f6f6f3' surfaceScale='2.4'><feDistantLight azimuth='235' elevation='62'/></feDiffuseLighting></filter><rect width='100%' height='100%' filter='url(%23f)'/></svg>")}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:64px;scroll-behavior:smooth}
-body{margin:0;font-synthesis:none;background:var(--paper) var(--crumple);color:var(--ink);font:16px/1.6 "Noto Sans TC",var(--mono);overflow-x:clip}
+body{margin:0;font-synthesis:none;background:var(--paper) var(--crumple);color:var(--ink);font:16px/1.6 "Noto Sans",var(--mono);overflow-x:clip}
 #gl{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:0}
 .m{font-family:var(--mono)}
 a{color:inherit}
@@ -72,14 +72,14 @@ main,footer{position:relative;z-index:1}
 section.panel{background:var(--paper) var(--crumple);border-top:2px solid var(--ink)}
 h2{font:800 clamp(34px,5.4vw,64px)/1 var(--mono);letter-spacing:-.03em;margin:0 0 8px;text-transform:uppercase}
 h2 span{background:var(--aqua);padding:0 .1em}
-h2 small{display:block;font:400 15px/1.5 "Noto Sans TC",sans-serif;color:var(--mut);margin-top:12px;letter-spacing:0;text-transform:none}
+h2 small{display:block;font:400 15px/1.5 "Noto Sans",sans-serif;color:var(--mut);margin-top:12px;letter-spacing:0;text-transform:none}
 .note{font:12px/1.5 var(--mono);color:var(--mut);margin:16px 0 0}
 .shows{list-style:none;margin:32px 0 0;padding:0;border-top:2px solid var(--ink)}
 .shows button{width:100%;display:grid;grid-template-columns:9.5em minmax(0,1fr) 9em 6.5em;gap:16px;align-items:center;text-align:left;background:none;border:0;border-bottom:2px solid var(--ink);padding:18px 8px;min-height:44px}
 .shows button:hover,.shows button:focus-visible{background:var(--mint);outline:none}
 .shows .code{font:700 14px/1.2 var(--mono)}
 .shows .tt{font:800 clamp(20px,2.8vw,32px)/1.1 var(--mono);letter-spacing:-.02em}
-.shows .tt span{display:block;font:400 14px/1.5 "Noto Sans TC",sans-serif;margin-top:6px}
+.shows .tt span{display:block;font:400 14px/1.5 "Noto Sans",sans-serif;margin-top:6px}
 .shows .meta{font:13px/1.4 var(--mono);white-space:nowrap}
 .shows .on{background:var(--aqua)}
 .dark{background:var(--ink)!important;color:var(--paper)}
@@ -111,7 +111,7 @@ th,td{text-align:left;padding:8px 10px 8px 0;border-bottom:1px solid #444;white-
 th{font-weight:400}
 #manifesto{background:var(--mint) var(--crumple);background-blend-mode:multiply}
 .mani{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:48px;align-items:start}
-.mani p.big{font:900 clamp(26px,3.6vw,44px)/1.3 "Noto Sans TC",sans-serif;margin:0}
+.mani p.big{font:900 clamp(26px,3.6vw,44px)/1.3 "Noto Sans",sans-serif;margin:0}
 .mani p.big em{font-style:normal;background:var(--aqua)}
 .mani p.fr{font:14px/1.5 var(--mono);margin:20px 0 0}
 .mani ol{margin:0;padding-left:1.4em}
@@ -120,7 +120,7 @@ th{font-weight:400}
 form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:32px;max-width:860px}
 form label{display:grid;gap:6px;font:12px/1.3 var(--mono)}
 form .full{grid-column:1/-1}
-input,select,textarea{font:16px/1.4 "Noto Sans TC",sans-serif;color:var(--ink);background:#fff;border:2px solid var(--ink);padding:12px;width:100%;border-radius:0}
+input,select,textarea{font:16px/1.4 "Noto Sans",sans-serif;color:var(--ink);background:#fff;border:2px solid var(--ink);padding:12px;width:100%;border-radius:0}
 input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--aqua);outline-offset:1px}
 #out{display:none;margin-top:20px;max-width:860px;border:2px solid var(--ink);background:var(--lime);padding:16px;white-space:pre-wrap;font:14px/1.6 var(--mono)}
 #out.show{display:block}
@@ -146,39 +146,39 @@ footer{background:var(--ink);padding:28px max(5vw,16px);display:flex;flex-wrap:w
 </style>
 </head>
 <body>
-<div id="intro" role="dialog" aria-label="開場動畫">
+<div id="intro" role="dialog" aria-label="Intro animation">
   <div id="itxt" aria-live="polite"></div>
   <img id="itooth" src="tooth.webp" alt="">
-  <div id="ilab">SISYPHUS CAVITY<br>聲音影像實驗計畫</div>
-  <button class="btn" id="skip" type="button">略過 SKIP</button>
+  <div id="ilab">SISYPHUS CAVITY<br>AUDIO-VISUAL EXPERIMENTS</div>
+  <button class="btn" id="skip" type="button">SKIP</button>
 </div>
 <canvas id="gl" aria-hidden="true"></canvas>
 <canvas id="t3" aria-hidden="true"></canvas>
-<img id="tooth" src="tooth.webp" alt="一顆布滿蛀洞的臼齒，隨著頁面捲動不斷落下">
+<img id="tooth" src="tooth.webp" alt="A molar riddled with cavities, falling again and again as the page scrolls">
 <div id="fall">FALL Nº 001</div>
 <nav>
   <a class="logo" href="#top">Sisyphus <i>cavity</i></a>
-  <a href="#index">INDEX 展演</a>
-  <a href="#live">LIVE 控制台</a>
-  <a href="#manifesto">MANIFESTO 宣言</a>
-  <a href="#contact">CONTACT 邀約</a>
+  <a href="#index">INDEX</a>
+  <a href="#live">LIVE</a>
+  <a href="#manifesto">MANIFESTO</a>
+  <a href="#contact">CONTACT</a>
   <button class="btn" id="snd" type="button" aria-pressed="false">SOUND OFF</button>
 </nav>
 <main id="top">
   <section class="band hero">
     <svg id="blocks" aria-hidden="true"></svg>
     <p class="q q1">« Il faut imaginer Sisyphe heureux. »<br>— Albert Camus, 1942</p>
-    <p class="q q2">攀上山頂的奮鬥本身，就足以填滿一顆人心。</p>
+    <p class="q q2">The struggle itself toward the heights is enough to fill a heart.</p>
     <div>
       <span class="brand">SISYPHUS CAVITY</span>
       <h1 class="head">
         <span class="l">One must</span><span class="l">imagine</span><span class="l f">Sisyphus</span><span class="l">happy</span>
         <span class="ov" aria-hidden="true"><span class="l">One must</span><span class="l on">imagine</span><span class="l">Sisyphus</span><span class="l on">happy</span></span>
       </h1>
-      <p class="tag">聲音影像實驗計畫。石頭推上山，再滾下來；每一次落下都是新的一場演出。<span class="m">AUDIO-VISUAL EXPERIMENTS · TAIPEI</span></p>
+      <p class="tag">Audio-visual experiments. Push the stone uphill, watch it roll back down; every fall is a new show.<span class="m">AUDIO-VISUAL EXPERIMENTS · TAIPEI</span></p>
       <div class="cta">
-        <button class="btn hot" id="enter" type="button">▶ 推動石頭 ENTER</button>
-        <a class="btn" href="#index">看展演 INDEX</a>
+        <button class="btn hot" id="enter" type="button">▶ PUSH THE STONE</button>
+        <a class="btn" href="#index">VIEW INDEX</a>
       </div>
     </div>
     <aside class="hud" aria-live="polite">
@@ -189,43 +189,43 @@ footer{background:var(--ink);padding:28px max(5vw,16px);display:flex;flex-wrap:w
       <div class="row"><span>FALLS</span><span class="v" id="hFall">001</span></div>
       <div class="row"><span>LOW</span><span class="v" id="hLow">0.00</span></div>
       <div class="meter r"><i id="mLow"></i></div>
-      <div class="row"><span>K1 速度</span><span class="v" id="h0">—</span></div><div class="meter"><i id="m0"></i></div>
-      <div class="row"><span>K2 密度</span><span class="v" id="h1">—</span></div><div class="meter"><i id="m1"></i></div>
-      <div class="row"><span>K3 扭曲</span><span class="v" id="h2">—</span></div><div class="meter"><i id="m2"></i></div>
-      <div class="row"><span>K4 色彩</span><span class="v" id="h3">—</span></div><div class="meter r"><i id="m3"></i></div>
+      <div class="row"><span>K1 SPEED</span><span class="v" id="h0">—</span></div><div class="meter"><i id="m0"></i></div>
+      <div class="row"><span>K2 DENSITY</span><span class="v" id="h1">—</span></div><div class="meter"><i id="m1"></i></div>
+      <div class="row"><span>K3 WARP</span><span class="v" id="h2">—</span></div><div class="meter"><i id="m2"></i></div>
+      <div class="row"><span>K4 COLOR</span><span class="v" id="h3">—</span></div><div class="meter r"><i id="m3"></i></div>
       <div class="row"><span>MIDI</span><span class="v" id="hMidi">—</span></div>
     </aside>
   </section>
 
   <section class="band panel" id="index">
     <div class="wrap">
-      <h2><span>Index</span><small>產品就是展演。點一個作品，背景會切換成它的場景與參數。</small></h2>
+      <h2><span>Index</span><small>The work is the performance. Pick a piece and the background switches to its scene and settings.</small></h2>
       <ul class="shows" id="shows"></ul>
-      <p class="note">示意內容：標題、日期與場地待定。</p>
+      <p class="note">Sample listings: titles, dates and venues to be announced.</p>
     </div>
   </section>
 
   <section class="band panel dark" id="live">
     <div class="wrap">
-      <h2><span>Live</span><small>現場控制台。用滑鼠、鍵盤（A–K 打擊，1–5 切換作品）或 MIDI 控制器操作。對照表與 TouchDesigner 系統共用，同一台控制器可同時控制兩邊。</small></h2>
+      <h2><span>Live</span><small>Live console. Play it with the mouse, the keyboard (A–K to hit, 1–5 to switch pieces) or a MIDI controller. The mapping is shared with the TouchDesigner system, so one controller drives both at once.</small></h2>
       <div class="console">
         <div>
           <div id="sliders"></div>
-          <div class="midi"><span class="dot" id="mdot"></span><span id="midiTxt">MIDI：尚未連線</span><br>
-            <button class="btn" id="midiBtn" type="button" style="margin-top:12px">連接 MIDI 控制器</button></div>
+          <div class="midi"><span class="dot" id="mdot"></span><span id="midiTxt">MIDI: not connected</span><br>
+            <button class="btn" id="midiBtn" type="button" style="margin-top:12px">CONNECT MIDI CONTROLLER</button></div>
         </div>
         <div><div class="pads" id="pads"></div></div>
       </div>
       <div class="scroll"><table>
-        <thead><tr><th>控制</th><th>MIDI（ch1）</th><th>網頁</th><th>TouchDesigner</th></tr></thead>
+        <thead><tr><th>Control</th><th>MIDI (ch1)</th><th>Website</th><th>TouchDesigner</th></tr></thead>
         <tbody>
-          <tr><td>K1</td><td>CC16</td><td>速度／BPM</td><td>speed</td></tr>
-          <tr><td>K2</td><td>CC17</td><td>密度</td><td>density</td></tr>
-          <tr><td>K3</td><td>CC18</td><td>扭曲／故障</td><td>distort</td></tr>
-          <tr><td>K4</td><td>CC19</td><td>色彩（0 = 純黑白）</td><td>hue</td></tr>
-          <tr><td>S1–S4</td><td>CC32–35</td><td>切換場景（連同作品）</td><td>VOID_SCAN／DATA_ROT／RIOT_FLARE／P0P_GRID</td></tr>
-          <tr><td>R1</td><td>CC64</td><td>閃光</td><td>flash</td></tr>
-          <tr><td>打擊墊</td><td>Note 36–43</td><td>8 個打擊聲＋閃光</td><td>—</td></tr>
+          <tr><td>K1</td><td>CC16</td><td>Speed / BPM</td><td>speed</td></tr>
+          <tr><td>K2</td><td>CC17</td><td>Density</td><td>density</td></tr>
+          <tr><td>K3</td><td>CC18</td><td>Warp / glitch</td><td>distort</td></tr>
+          <tr><td>K4</td><td>CC19</td><td>Color (0 = black and white)</td><td>hue</td></tr>
+          <tr><td>S1–S4</td><td>CC32–35</td><td>Switch scene (and piece)</td><td>VOID_SCAN / DATA_ROT / RIOT_FLARE / P0P_GRID</td></tr>
+          <tr><td>R1</td><td>CC64</td><td>Flash</td><td>flash</td></tr>
+          <tr><td>Pads</td><td>Note 36–43</td><td>8 hits + flash</td><td>—</td></tr>
         </tbody>
       </table></div>
     </div>
@@ -235,49 +235,49 @@ footer{background:var(--ink);padding:28px max(5vw,16px);display:flex;flex-wrap:w
     <div class="wrap mani">
       <div>
         <h2><span>Manifesto</span></h2>
-        <p class="big">我們必須想像薛西弗斯是<em>快樂</em>的。每一場演出都把石頭推上山，再看著它滾下來。</p>
+        <p class="big">One must imagine Sisyphus <em>happy</em>. Every show pushes the stone uphill, then watches it roll back down.</p>
         <p class="fr">One must imagine Sisyphus happy.<br>Il faut imaginer Sisyphe heureux. — Albert Camus</p>
       </div>
       <ol>
-        <li>重複不是失敗。<span>同一顆石頭，每一次推上山都是新的版本。</span></li>
-        <li>蛀洞是時間留下的痕跡。<span>腐蝕、斑點、熱像，都是畫面的材料。</span></li>
-        <li>沒有預錄影片。<span>畫面由 TouchDesigner 即時生成，MIDI 直接驅動。</span></li>
-        <li>每一次落下都被計數。<span>編號只增不減，取消的演出保留空號。</span></li>
-        <li>快樂是一種選擇。<span>在荒謬裡，繼續推。</span></li>
+        <li>Repetition is not failure.<span>The same stone, a new version every time it goes up the hill.</span></li>
+        <li>A cavity is what time leaves behind.<span>Decay, specks and heat maps are all material for the image.</span></li>
+        <li>No pre-recorded video.<span>Every image is generated live in TouchDesigner and driven by MIDI.</span></li>
+        <li>Every fall is counted.<span>Numbers only go up; a cancelled show keeps its empty number.</span></li>
+        <li>Happiness is a choice.<span>In the absurd, keep pushing.</span></li>
       </ol>
     </div>
   </section>
 
   <section class="band panel" id="contact">
     <div class="wrap">
-      <h2><span>Contact</span><small>演出邀約、合作 VJ 場、藝術節與裝置委託。信箱設定前，表單會產生一段可複製的邀約訊息。</small></h2>
+      <h2><span>Contact</span><small>Bookings, VJ collaborations, festivals and installation commissions. Until an inbox is set up, this form writes a booking message you can copy.</small></h2>
       <form id="form">
-        <label>名字／單位<input id="fName" required autocomplete="name"></label>
-        <label>格式<select id="fType"><option>SHOW 現場視聽演出</option><option>RITUAL 長時間裝置</option><option>SIGNAL 合作 VJ 場</option><option>CROWD 參與式演出</option></select></label>
-        <label>日期<input id="fDate" type="date"></label>
-        <label>城市／場地<input id="fPlace"></label>
-        <label class="full">內容<textarea id="fMsg" rows="4"></textarea></label>
-        <div class="full cta"><button class="btn hot" type="submit">產生邀約訊息</button></div>
+        <label>Name / organisation<input id="fName" required autocomplete="name"></label>
+        <label>Format<select id="fType"><option>SHOW live audio-visual set</option><option>RITUAL long-form installation</option><option>SIGNAL VJ collaboration</option><option>CROWD participatory show</option></select></label>
+        <label>Date<input id="fDate" type="date"></label>
+        <label>City / venue<input id="fPlace"></label>
+        <label class="full">Message<textarea id="fMsg" rows="4"></textarea></label>
+        <div class="full cta"><button class="btn hot" type="submit">WRITE BOOKING MESSAGE</button></div>
       </form>
-      <div id="out"><span id="outTxt"></span><br><button class="btn" id="copy" type="button" style="margin-top:12px">複製</button></div>
+      <div id="out"><span id="outTxt"></span><br><button class="btn" id="copy" type="button" style="margin-top:12px">COPY</button></div>
     </div>
   </section>
 </main>
-<footer><span>Sisyphus cavity © 2026 · 台北</span><span>One must imagine Sisyphus happy.</span></footer>
+<footer><span>Sisyphus cavity © 2026 · Taipei</span><span>One must imagine Sisyphus happy.</span></footer>
 
 <script src="three.min.js"></script>
 <script src="GLTFLoader.js"></script>
 <script>
 {
 const SHOWS=[
-  {code:'SHOW_001',zh:'巨石',en:'THE BOULDER',fmt:'現場視聽演出',dur:'40 MIN',scene:0,p:[.45,.5,.35,.85],bpm:118},
-  {code:'RITUAL_001',zh:'蛀洞',en:'CAVITY',fmt:'長時間裝置',dur:'3 HR',scene:3,p:[.15,.6,.5,.8],bpm:72},
-  {code:'SIGNAL_001',zh:'下坡',en:'DOWNHILL',fmt:'合作 VJ 場',dur:'依演出',scene:2,p:[.7,.45,.5,.9],bpm:140},
-  {code:'CROWD_001',zh:'快樂的人',en:'HAPPY ONES',fmt:'參與式演出',dur:'25 MIN',scene:1,p:[.55,.4,.6,.85],bpm:128},
-  {code:'FRAG_017',zh:'再一次',en:'AGAIN',fmt:'線上片段',dur:'30 SEC',scene:4,p:[.8,.6,.9,.6],bpm:160}
+  {code:'SHOW_001',zh:'the stone, pushed up',en:'THE BOULDER',fmt:'Live A/V set',dur:'40 MIN',scene:0,p:[.45,.5,.35,.85],bpm:118},
+  {code:'RITUAL_001',zh:'slow decay',en:'CAVITY',fmt:'Long-form installation',dur:'3 HR',scene:3,p:[.15,.6,.5,.8],bpm:72},
+  {code:'SIGNAL_001',zh:'rolling back down',en:'DOWNHILL',fmt:'VJ collaboration',dur:'PER SET',scene:2,p:[.7,.45,.5,.9],bpm:140},
+  {code:'CROWD_001',zh:'the audience pushes',en:'HAPPY ONES',fmt:'Participatory show',dur:'25 MIN',scene:1,p:[.55,.4,.6,.85],bpm:128},
+  {code:'FRAG_017',zh:'one more time',en:'AGAIN',fmt:'Online fragment',dur:'30 SEC',scene:4,p:[.8,.6,.9,.6],bpm:160}
 ];
 const SCENES=['BLOB','PIXEL','RING','DOT','STATIC'];
-const CTRL=[{k:'K1',cc:16,zh:'速度'},{k:'K2',cc:17,zh:'密度'},{k:'K3',cc:18,zh:'扭曲'},{k:'K4',cc:19,zh:'色彩'}];
+const CTRL=[{k:'K1',cc:16,zh:'SPEED'},{k:'K2',cc:17,zh:'DENSITY'},{k:'K3',cc:18,zh:'WARP'},{k:'K4',cc:19,zh:'COLOR'}];
 const KEYS='ASDFGHJK';
 const $=id=>document.getElementById(id);
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -387,7 +387,7 @@ function setSound(on){
   $('hState').textContent=on?'LIVE':'MUTED';$('dot').classList.toggle('on',on);
 }
 $('snd').addEventListener('click',()=>setSound(!st.audio));
-$('enter').addEventListener('click',()=>{setSound(true);st.flash=1;$('enter').textContent='■ 推動中 PUSHING'});
+$('enter').addEventListener('click',()=>{setSound(true);st.flash=1;$('enter').textContent='■ PUSHING'});
 $('pads').addEventListener('pointerdown',e=>{const b=e.target.closest('.pad');if(b){if(!st.audio)setSound(true);hit(+b.dataset.i)}});
 function padFlash(i){const b=document.querySelectorAll('.pad')[i];if(!b)return;b.classList.add('hit');setTimeout(()=>b.classList.remove('hit'),120)}
 addEventListener('keydown',e=>{
@@ -411,43 +411,63 @@ function onMidi(m){
 }
 $('midiBtn').addEventListener('click',async()=>{
   const t=$('midiTxt');
-  if(!navigator.requestMIDIAccess){t.textContent='MIDI：這個瀏覽器不支援 Web MIDI，請用 Chrome 或 Edge，或用鍵盤操作。';return}
+  if(!navigator.requestMIDIAccess){t.textContent='MIDI: this browser has no Web MIDI. Use Chrome or Edge, or play with the keyboard.';return}
   try{
     const acc=await navigator.requestMIDIAccess();
-    const bind=()=>{const n=[];acc.inputs.forEach(inp=>{inp.onmidimessage=onMidi;n.push(inp.name)});t.textContent=n.length?'MIDI：已連線 '+n.join('、'):'MIDI：已授權，但沒有偵測到控制器';$('mdot').classList.toggle('on',n.length>0);$('hMidi').textContent=n.length?'READY':'NONE'};
+    const bind=()=>{const n=[];acc.inputs.forEach(inp=>{inp.onmidimessage=onMidi;n.push(inp.name)});t.textContent=n.length?'MIDI: connected '+n.join(', '):'MIDI: allowed, but no controller found';$('mdot').classList.toggle('on',n.length>0);$('hMidi').textContent=n.length?'READY':'NONE'};
     bind();acc.onstatechange=bind;
-  }catch(err){t.textContent='MIDI：這個預覽環境不允許存取 MIDI。把網站部署到自己的網域後即可使用；現在請用鍵盤與滑鼠。';$('hMidi').textContent='BLOCKED'}
+  }catch(err){t.textContent='MIDI: access was blocked here. Use the keyboard and mouse instead.';$('hMidi').textContent='BLOCKED'}
 });
 
 /* ---- contact ---- */
 $('form').addEventListener('submit',e=>{
   e.preventDefault();const v=id=>$(id).value.trim();
-  $('outTxt').textContent=`Sisyphus cavity 演出邀約\n名字／單位：${v('fName')}\n格式：${v('fType')}\n日期：${v('fDate')||'未定'}\n城市／場地：${v('fPlace')||'未定'}\n內容：${v('fMsg')||'—'}`;
+  $('outTxt').textContent=`Sisyphus cavity booking request\nName / organisation: ${v('fName')}\nFormat: ${v('fType')}\nDate: ${v('fDate')||'TBC'}\nCity / venue: ${v('fPlace')||'TBC'}\nMessage: ${v('fMsg')||'—'}`;
   $('out').classList.add('show');
 });
-$('copy').addEventListener('click',()=>{navigator.clipboard.writeText($('outTxt').textContent).then(()=>{$('copy').textContent='已複製'},()=>{$('copy').textContent='無法複製，請手動選取'})});
+$('copy').addEventListener('click',()=>{navigator.clipboard.writeText($('outTxt').textContent).then(()=>{$('copy').textContent='COPIED'},()=>{$('copy').textContent='Could not copy, please select the text'})});
 
 /* ---- falling tooth: real-time 3D model built from the photo, 2D cutout as fallback ---- */
-const tooth=$('tooth');let T3=null;
-function no3d(){$('t3').style.display='none';tooth.style.display='block'}
+const tooth=$('tooth');let T3=null,T3ok=0;
+/* the 2D cutout stays on screen until the 3D tooth has really drawn; any failure falls back to it */
+function no3d(){T3=null;T3ok=0;$('t3').style.display='none';tooth.style.display='block'}
 function size3(){if(!T3)return;const W=innerWidth,H=innerHeight;T3.r.setSize(W,H,false);const c=T3.cam;c.left=0;c.right=W;c.top=0;c.bottom=-H;c.updateProjectionMatrix()}
 function init3D(){
   if(!window.THREE||!THREE.GLTFLoader){no3d();return}
   try{
-    const r=new THREE.WebGLRenderer({canvas:$('t3'),alpha:true,antialias:true});r.setPixelRatio(Math.min(devicePixelRatio||1,2));r.outputEncoding=THREE.sRGBEncoding;
+    const cvs=$('t3');
+    const r=new THREE.WebGLRenderer({canvas:cvs,alpha:true,antialias:true});r.setPixelRatio(Math.min(devicePixelRatio||1,2));r.outputEncoding=THREE.sRGBEncoding;
+    cvs.addEventListener('webglcontextlost',e=>{e.preventDefault();no3d()});
+    cvs.addEventListener('webglcontextrestored',()=>{init3D()},{once:true});
     const scene=new THREE.Scene(),cam=new THREE.OrthographicCamera(0,1,0,-1,-2000,2000);
     scene.add(new THREE.HemisphereLight(0xffffff,0xa89878,1.0));
     const key=new THREE.DirectionalLight(0xffffff,1.15);key.position.set(-1,2,3);scene.add(key);
     const rim=new THREE.DirectionalLight(0x5CF2D6,.9);rim.position.set(2,-.5,-2);scene.add(rim);
     const grp=new THREE.Group();scene.add(grp);
-    new THREE.GLTFLoader().load('cavity_tooth.gltf.json',g=>{
+    const slow=setTimeout(()=>{if(!T3)no3d()},15000);
+    const ld=new THREE.GLTFLoader(),got=g=>{
+      clearTimeout(slow);
       g.scene.traverse(o=>{if(o.isMesh){o.material.roughness=.4;o.material.metalness=0}});
-      grp.add(g.scene);T3={r,scene,cam,grp};size3();tooth.style.display='none';$('t3').style.display='block';
-    },undefined,no3d);
+      grp.add(g.scene);T3={r,scene,cam,grp,checks:0};T3ok=0;size3();
+      $('t3').style.display='block';
+    },fail=()=>{clearTimeout(slow);no3d()};
+    /* binary model first (smaller), the embedded-JSON copy as a backup */
+    ld.load('cavity_tooth.glb',got,undefined,()=>ld.load('cavity_tooth.gltf.json',got,undefined,fail));
   }catch(e){no3d()}
 }
-$('t3').style.display='none';init3D();addEventListener('resize',()=>size3());
-const bnc={dx:0,vx:0,spin:0,ang:0,last:0,px:-999,py:-999,cx:0,cy:0,r:0};
+/* after a few frames, read back the pixels under the tooth: if nothing was drawn, use the 2D cutout */
+function check3D(cx,cy,rad){
+  if(!T3||T3ok||cy<rad||cy>innerHeight-rad||cx<rad||cx>innerWidth-rad||++T3.checks<4)return;
+  try{
+    const gl=T3.r.getContext(),pr=T3.r.getPixelRatio(),W=gl.drawingBufferWidth,H=gl.drawingBufferHeight;
+    const n=24,x=Math.round((cx-rad)*pr),y=Math.round(H-(cy+rad)*pr),w=Math.round(rad*2*pr),buf=new Uint8Array(4);let hits=0;
+    for(let i=0;i<n;i++){const px=Math.min(W-1,Math.max(0,x+Math.round(w*((i%6)+.5)/6))),py=Math.min(H-1,Math.max(0,y+Math.round(w*(Math.floor(i/6)+.5)/4)));gl.readPixels(px,py,1,1,gl.RGBA,gl.UNSIGNED_BYTE,buf);if(buf[3]>0)hits++}
+    if(hits>0){T3ok=1;tooth.style.display='none'}
+    else if(T3.checks>40)no3d();
+  }catch(e){T3ok=1;tooth.style.display='none'}
+}
+init3D();addEventListener('resize',()=>size3());
+const bnc={dx:0,vx:0,spin:0,ang:0,last:0,px:-999,py:-999,cx:0,cy:0,r:0,off:0,sy:0,st:0};
 addEventListener('pointermove',e=>{bnc.px=e.clientX;bnc.py=e.clientY});
 addEventListener('pointerdown',e=>{bnc.px=e.clientX;bnc.py=e.clientY});
 function bump(now){
@@ -463,7 +483,12 @@ function placeTooth(now){
   const vh=innerHeight,vw=innerWidth;
   const size=(T3?Math.min(270,Math.max(130,vw*.19)):(tooth.offsetHeight||200))*.95;
   const tw=T3?size*.74:(tooth.offsetWidth||150),th=size;
-  const period=vh*.85,s=scrollY+period*.42;
+  const period=vh*.85;
+  /* if scrolling stops while the tooth is off screen, let it keep falling until it is back in view */
+  if(scrollY!==bnc.sy){bnc.sy=scrollY;bnc.st=now}
+  {const pe=(((scrollY+period*(.42+bnc.off))%period)+period)%period/period;
+   if(now-bnc.st>500&&(pe<.3||pe>.78))bnc.off+=dt*(RM?2:.9)}
+  const s=scrollY+period*(.42+bnc.off);
   const loop=Math.floor(s/period),ph=(s%period)/period;
   const y=-th+Math.pow(ph,1.5)*(vh+th*1.2);
   const xr=vw<700?.42+.36*((Math.sin(loop*2.1)+1)/2):.5+.36*((Math.sin(loop*2.1)+1)/2);
@@ -483,7 +508,9 @@ function placeTooth(now){
     const tt=RM?0:now/1000;
     g.rotation.set(tt*.55+ph*Math.PI*2*side+loop*.6,tt*1.1+scrollY*.005+bnc.ang,side*(.15+ph*.6)+bnc.ang*.3);
     T3.r.render(T3.scene,T3.cam);
-  }else{
+    check3D(x+tw/2,y+th/2,size*.3);
+  }
+  if(!T3ok){
     const r=(RM?0:now/8)%360+ph*360*side+bnc.ang*57;
     tooth.style.transform=`translate(${x}px,${y}px) rotate(${r}deg)`;
   }
