@@ -347,6 +347,7 @@ footer{background:var(--ink);padding:28px max(5vw,16px);display:flex;flex-wrap:w
             <dt>AVAILABLE FOR</dt><dd>Live A/V performances · VJ collaborations · Installations · Artist collaborations · Festivals · Commissions</dd>
             <dt>CURATORIAL &amp; ART EXPERIENCE</dt><dd>Ideal Type 《理想型態》, curatorial experience, Kaohsiung<br>Tainan Art Fair, exhibition staff, Tainan</dd>
             <dt>NOW</dt><dd>SHOW_001 Hyperminor Groove; a 30-minute live set in development</dd>
+            <dt>CONTACT</dt><dd><a href="mailto:sisyphuscavity@gmail.com">sisyphuscavity@gmail.com</a></dd>
           </dl>
           <p style="margin:16px 0 0"><a class="btn hot" href="#contact">BOOK / COLLABORATE</a></p>
         </aside>
@@ -373,20 +374,21 @@ footer{background:var(--ink);padding:28px max(5vw,16px);display:flex;flex-wrap:w
 
   <section class="band panel" id="contact">
     <div class="wrap">
-      <h2><span>Contact</span><small>Bookings, VJ collaborations, festivals and installation commissions. Until an inbox is set up, this form writes a booking message you can copy.</small></h2>
+      <h2><span>Contact</span><small>Bookings, VJ collaborations, festivals and installation commissions. Write to <a href="mailto:sisyphuscavity@gmail.com">sisyphuscavity@gmail.com</a>, or fill in the form and it opens a ready-made email.</small></h2>
+      <p style="margin:20px 0 0"><a class="btn hot mail" href="mailto:sisyphuscavity@gmail.com">✉ sisyphuscavity@gmail.com</a></p>
       <form id="form">
         <label>Name / organisation<input id="fName" required autocomplete="name"></label>
         <label>Format<select id="fType"><option>SHOW live audio-visual set</option><option>RITUAL long-form installation</option><option>SIGNAL VJ collaboration</option><option>CROWD participatory show</option></select></label>
         <label>Date<input id="fDate" type="date"></label>
         <label>City / venue<input id="fPlace"></label>
         <label class="full">Message<textarea id="fMsg" rows="4"></textarea></label>
-        <div class="full cta"><button class="btn hot" type="submit">WRITE BOOKING MESSAGE</button></div>
+        <div class="full cta"><button class="btn hot" type="submit">SEND BOOKING EMAIL</button></div>
       </form>
-      <div id="out"><span id="outTxt"></span><br><button class="btn" id="copy" type="button" style="margin-top:12px">COPY</button></div>
+      <div id="out"><span class="m" style="display:block;margin-bottom:8px">If your mail app did not open, copy this and send it to sisyphuscavity@gmail.com</span><span id="outTxt"></span><br><button class="btn" id="copy" type="button" style="margin-top:12px">COPY</button></div>
     </div>
   </section>
 </main>
-<footer><span>Sisyphus cavity © 2026 · Taipei</span><span>One must imagine Sisyphus happy.</span></footer>
+<footer><span>Sisyphus Cavity © 2026 · Taiwan · <a href="mailto:sisyphuscavity@gmail.com">sisyphuscavity@gmail.com</a></span><span>One must imagine Sisyphus happy.</span></footer>
 
 <script src="three.min.js"></script>
 <script src="GLTFLoader.js"></script>
@@ -578,6 +580,7 @@ $('form').addEventListener('submit',e=>{
   e.preventDefault();const v=id=>$(id).value.trim();
   $('outTxt').textContent=`Sisyphus cavity booking request\nName / organisation: ${v('fName')}\nFormat: ${v('fType')}\nDate: ${v('fDate')||'TBC'}\nCity / venue: ${v('fPlace')||'TBC'}\nMessage: ${v('fMsg')||'—'}`;
   $('out').classList.add('show');
+  location.href='mailto:sisyphuscavity@gmail.com?subject='+encodeURIComponent('Booking: '+v('fType')+' / '+(v('fName')||'request'))+'&body='+encodeURIComponent($('outTxt').textContent);
 });
 $('copy').addEventListener('click',()=>{navigator.clipboard.writeText($('outTxt').textContent).then(()=>{$('copy').textContent='COPIED'},()=>{$('copy').textContent='Could not copy, please select the text'})});
 
