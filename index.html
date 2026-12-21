@@ -266,29 +266,27 @@ footer{background:var(--ink);padding:28px max(5vw,16px);display:flex;flex-wrap:w
 
   <section class="band panel dark" id="work">
     <div class="wrap">
-      <h2><span>SHOW_001</span><small>Hyperminor Groove. An audio-reactive performance piece: every frame is generated from the track itself (kick, bass, highs and overall energy), so the image breathes, tears and strobes with the music. The tooth is pushed uphill through each section and falls at every break. Six falls, then the stone goes up again.</small></h2>
+      <h2><span>SHOW_001</span><small>Hyperminor Groove (excerpt 0:28–1:28). An audio-reactive performance piece: every frame is generated from the track itself. Kicks throw thermal sparks off the tooth, onsets scatter pixel shards, embers keep rising; strobes switch between paper flash, invert, RGB split, scanline, slice and blackout, and the noise moves from TV static to scanline tear, chroma blocks and datamosh smear. The tooth is pushed uphill and falls at every break. <b>Contains strobe and flashing light.</b></small></h2>
       <div class="perf">
         <div class="vid"><span class="lab">● REC / SHOW_001</span>
-          <video id="pv" controls playsinline preload="metadata" poster="show001_poster.jpg" aria-label="SHOW_001 Hyperminor Groove, audio-reactive performance video, 1 minute 58 seconds">
+          <video id="pv" controls playsinline preload="metadata" poster="show001_poster.jpg" aria-label="SHOW_001 Hyperminor Groove, audio-reactive performance video, 1 minute, contains strobe">
             <source src="show001.mp4" type="video/mp4">
           </video>
         </div>
         <div class="pinfo">
           <dl>
             <dt>PIECE</dt><dd>SHOW_001 / HYPERMINOR GROOVE</dd>
-            <dt>LENGTH</dt><dd>01:58 · 136 BPM</dd>
+            <dt>LENGTH</dt><dd>01:00 · 136 BPM</dd>
             <dt>FORMAT</dt><dd>Audio-reactive A/V, 16:9</dd>
-            <dt>SYSTEM</dt><dd>Beat + energy analysis → thermal print shader</dd>
-            <dt>FALLS</dt><dd>006</dd>
+            <dt>SYSTEM</dt><dd>Beat + energy analysis → thermal print, particles, strobe + noise engines</dd>
+            <dt>FALLS</dt><dd>005</dd>
           </dl>
           <ul class="chap" id="chap">
-            <li><button type="button" data-t="0"><time>00:00</time>S0 VOID_SCAN · signal search</button></li>
-            <li><button type="button" data-t="11.9"><time>00:12</time>S1 THERMAL_ROT · the push</button></li>
-            <li><button type="button" data-t="40.2"><time>00:40</time>S2 RIOT_FLARE · first collapse</button></li>
-            <li><button type="button" data-t="68.3"><time>01:08</time>S3 CAVITY_GRID · decay</button></li>
-            <li><button type="button" data-t="84.5"><time>01:24</time>S2 RIOT / ACID</button></li>
-            <li><button type="button" data-t="96.5"><time>01:36</time>S4 IDENTITY</button></li>
-            <li><button type="button" data-t="111.9"><time>01:52</time>ASH · imagine him happy</button></li>
+            <li><button type="button" data-t="0"><time>00:00</time>S1 THERMAL_ROT · the push</button></li>
+            <li><button type="button" data-t="12.2"><time>00:12</time>S2 RIOT_FLARE · sparks</button></li>
+            <li><button type="button" data-t="26"><time>00:26</time>S2 RIOT / ACID · peak</button></li>
+            <li><button type="button" data-t="40.3"><time>00:40</time>S3 CAVITY_GRID · ash rain</button></li>
+            <li><button type="button" data-t="56.5"><time>00:56</time>ASH · imagine him happy</button></li>
           </ul>
         </div>
       </div>
@@ -395,7 +393,7 @@ footer{background:var(--ink);padding:28px max(5vw,16px);display:flex;flex-wrap:w
 <script>
 {
 const SHOWS=[
-  {code:'SHOW_001',zh:'the stone, pushed up · watch it in WORK',en:'HYPERMINOR GROOVE',fmt:'Audio-reactive A/V',dur:'2 MIN',scene:0,p:[.45,.5,.35,.85],bpm:136},
+  {code:'SHOW_001',zh:'the stone, pushed up · watch it in WORK',en:'HYPERMINOR GROOVE',fmt:'Audio-reactive A/V',dur:'1 MIN',scene:0,p:[.45,.5,.35,.85],bpm:136},
   {code:'RITUAL_001',zh:'slow decay',en:'CAVITY',fmt:'Long-form installation',dur:'3 HR',scene:3,p:[.15,.6,.5,.8],bpm:72},
   {code:'SIGNAL_001',zh:'rolling back down',en:'DOWNHILL',fmt:'VJ collaboration',dur:'PER SET',scene:2,p:[.7,.45,.5,.9],bpm:140},
   {code:'CROWD_001',zh:'the audience pushes',en:'HAPPY ONES',fmt:'Participatory show',dur:'25 MIN',scene:1,p:[.55,.4,.6,.85],bpm:128},
