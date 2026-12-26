@@ -1,6 +1,6 @@
 /* Contact: a clamshell phone modelled in code after the owner's reference photo (Nokia 3710 fold), in the site's mint.
-   Reaching the section turns the closed phone 180 degrees clockwise (seen from above), back to front.
-   Focusing or clicking any field of the booking form flips it open. No external assets, so it also runs from file://. */
+   While the section is on screen the phone keeps turning clockwise (seen from above), starting from its back.
+   Focusing or clicking any field of the booking form swings it to the front, flips it open, and the turning carries on. No external assets, so it also runs from file://. */
 (()=>{
 const stage=document.getElementById('phone'),form=document.getElementById('form'),grid=document.getElementById('ct');
 if(!stage||!form)return;
@@ -129,25 +129,30 @@ const SCR=print(33,46,18,(g,w,h)=>{const t=hhmm();g.fillStyle='#F4F4F1';g.fillRe
 ins.add(face(33,46,.6,lit(SCR),0,61,.5));
 
 /* ---- pose ---- */
-const mix=(a,b,k)=>a+(b-a)*k,TURN=1500,FLIP=800;
-let turn=RM?1:0,open=0,want=0,spun=RM,seen=false,raf=0,last=0;
+const mix=(a,b,k)=>a+(b-a)*k,LAP=7000,FLIP=800,FRONT=-.36,FULL=Math.PI*2;
+/* yaw only ever decreases = clockwise from above; vel is the share of full turning speed; aim = swing to the front before flipping */
+const BACK=Math.PI-.5;
+let yaw=RM?-.5:BACK,vel=0,aim=null,open=0,want=0,spun=false,seen=false,raf=0,last=0;
 const inout=k=>k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;
 /* opening snaps past its stop a little, like a sprung hinge */
 const snap=k=>{const c=1.1;return 1+(c+1)*Math.pow(k-1,3)+c*Math.pow(k-1,2)};
 function pose(){
   const o=want?snap(open):inout(open),oc=Math.min(1,Math.max(0,o)),mid=Math.sin(Math.PI*oc); /* mid-flip the lid points at the camera: square up and step back so it stays in frame */
   lid.rotation.x=-o*163*Math.PI/180;
-  phone.rotation.y=mix(-.5,-.36,oc)+.4*mid+Math.PI*(1-inout(turn)); /* decreasing yaw = clockwise from above */
+  phone.rotation.y=yaw+.4*mid;
   tilt.rotation.set(mix(.1,-.1,oc),0,mix(.05,-.05,oc));
   const H=mix(116,186,oc),Wd=mix(70,66,oc),k=2*Math.tan(cam.fov*Math.PI/360);
   cam.position.set(0,mix(-42,-3,oc),Math.max(H/k,Wd/k/cam.aspect)+mix(0,12,oc)+70*mid);
   r.render(scene,cam)}
 function tick(now){
   const dt=Math.min(50,now-last);last=now;
-  if(spun&&turn<1)turn=Math.min(1,turn+dt/TURN);
-  if(open!==want)open=RM?want:want?Math.min(1,open+dt/FLIP):Math.max(0,open-dt/FLIP);
+  if(!RM&&spun){
+    if(aim){aim.t=Math.min(1,aim.t+dt/aim.d);yaw=aim.from-aim.by*(1-Math.pow(1-aim.t,3));vel=0;if(aim.t===1&&open===want)aim=null}
+    else{vel=Math.min(1,vel+dt/600);yaw-=vel*FULL*dt/LAP;if(yaw<-FULL)yaw+=FULL}
+  }
+  if(open!==want&&(!aim||aim.t>.55))open=RM?want:want?Math.min(1,open+dt/FLIP):Math.max(0,open-dt/FLIP);
   pose();
-  raf=seen&&((spun&&turn<1)||open!==want)?requestAnimationFrame(tick):0}
+  raf=seen&&((spun&&!RM)||open!==want)?requestAnimationFrame(tick):0}
 function wake(){if(seen&&!raf){last=performance.now();raf=requestAnimationFrame(tick)}}
 
 function place(){
@@ -159,11 +164,13 @@ const ro=new ResizeObserver(place);ro.observe(document.body);ro.observe(stage);
 const inForm=()=>form.contains(document.activeElement);
 new IntersectionObserver(es=>{const e=es[es.length-1];seen=e.isIntersecting;
   if(!seen){ /* out of view: back to closed, ready to turn again, unless someone is still filling in the form */
-    if(!inForm()){open=want=0;if(!RM){turn=0;spun=false}pose()}return}
+    if(!inForm()){open=want=0;aim=null;if(!RM){yaw=BACK;vel=0;spun=false}pose()}return}
   if(e.intersectionRatio>=.45)spun=true;
   wake()},{threshold:[0,.45]}).observe(stage);
 
-const flip=e=>{if(e.target.closest('input,select,textarea,label')){spun=true;want=1;wake()}};
+const flip=e=>{if(e.target.closest('input,select,textarea,label')){spun=true;
+  if(!want){want=1;if(!RM){const by=(((yaw-FRONT)%FULL)+FULL)%FULL;aim={from:yaw,by,d:350+by*130,t:0}}}
+  wake()}};
 form.addEventListener('focusin',flip);form.addEventListener('pointerdown',flip);
 
 let min=hhmm().join();
