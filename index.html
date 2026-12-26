@@ -52,6 +52,12 @@ main,footer{position:relative;z-index:1}
 .tag{font-size:clamp(16px,1.8vw,19px);margin:20px 0;max-width:32em;background:var(--paper);border:2px solid var(--ink);padding:10px 14px;width:fit-content}
 .tag .m{display:block;font-size:13px;color:var(--mut);margin-top:4px}
 .cta{display:flex;flex-wrap:wrap;gap:12px}
+/* the play button is backlit in lime until the sound is on, then the light settles */
+#enter{position:relative}
+.hero .cta{isolation:isolate}.hero .tag{position:relative;z-index:1}
+#enter::before{content:"";position:absolute;inset:-2px;z-index:-1;pointer-events:none;box-shadow:0 0 0 5px var(--lime),0 0 20px 12px var(--lime),0 0 60px 26px rgba(70,240,0,.8);animation:backlit 1.8s ease-in-out infinite}
+#enter.on::before{animation:none;opacity:.45}
+@keyframes backlit{0%,100%{opacity:1}50%{opacity:.5}}
 .q{position:absolute;font:12px/1.35 var(--mono);max-width:15em;pointer-events:none}
 .q1{top:8%;right:6%;text-align:right}
 .q2{top:38%;right:2%;writing-mode:vertical-rl;max-width:none;height:16em;background:var(--aqua);padding:6px 2px}
@@ -221,7 +227,7 @@ footer{background:var(--ink);padding:28px max(5vw,16px);display:flex;flex-wrap:w
 #skip{position:absolute;right:max(5vw,16px);bottom:18px}
 @media(max-width:900px){.console,.mani{grid-template-columns:minmax(0,1fr)}.q2{display:none}}
 @media(max-width:700px){.hero{grid-template-columns:minmax(0,1fr)}.hud{width:100%}.q1{display:none}.shows button{grid-template-columns:minmax(0,1fr) auto;gap:6px 12px}.shows .code{grid-column:1/-1}.shows .fmt{display:none}form{grid-template-columns:minmax(0,1fr)}.sl{grid-template-columns:6.5em minmax(0,1fr) 2.6em}#itooth{margin-left:-45px;top:62%}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.dot.on,#itxt .c{animation:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.dot.on,#itxt .c,#enter::before{animation:none}}
 </style>
 </head>
 <body>
@@ -258,7 +264,7 @@ footer{background:var(--ink);padding:28px max(5vw,16px);display:flex;flex-wrap:w
       </h1>
       <p class="tag">Audio-visual experiments. Push the stone uphill, watch it roll back down; every fall is a new show.<span class="m">AUDIO-VISUAL EXPERIMENTS · TAIPEI</span></p>
       <div class="cta">
-        <button class="btn hot" id="enter" type="button">▶ PUSH THE STONE</button>
+        <button class="btn hot" id="enter" type="button" aria-pressed="false" aria-label="Push the stone: play music">▶ PUSH THE STONE</button>
         <a class="btn" href="#index">VIEW INDEX</a>
       </div>
     </div>
@@ -545,10 +551,11 @@ function setSound(on){
   if(on){ac.resume().catch(()=>{});master.gain.setTargetAtTime(.8,ac.currentTime,.3);nextT=ac.currentTime+.05}
   else master.gain.setTargetAtTime(0,ac.currentTime,.1);
   $('snd').textContent=on?'SOUND ON':'SOUND OFF';$('snd').classList.toggle('on',on);$('snd').setAttribute('aria-pressed',on);
+  $('enter').textContent=on?'■ PUSHING':'▶ PUSH THE STONE';$('enter').classList.toggle('on',on);$('enter').setAttribute('aria-pressed',on);
   $('hState').textContent=on?'LIVE':'MUTED';$('dot').classList.toggle('on',on);
 }
 $('snd').addEventListener('click',()=>setSound(!st.audio));
-$('enter').addEventListener('click',()=>{setSound(true);st.flash=1;$('enter').textContent='■ PUSHING'});
+$('enter').addEventListener('click',()=>{setSound(!st.audio);if(st.audio)st.flash=1});
 $('pads').addEventListener('pointerdown',e=>{const b=e.target.closest('.pad');if(b){if(!st.audio)setSound(true);hit(+b.dataset.i);sel(+b.dataset.i)}});
 function sel(i){
   if(i<4)st.mat=i;else st.pal=i-4;
