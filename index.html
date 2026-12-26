@@ -82,6 +82,20 @@ h2 small{display:block;font:400 15px/1.5 "Noto Sans",sans-serif;color:var(--mut)
 .shows .tt span{display:block;font:400 14px/1.5 "Noto Sans",sans-serif;margin-top:6px}
 .shows .meta{font:13px/1.4 var(--mono);white-space:nowrap}
 .shows .on{background:var(--aqua)}
+/* an opaque sticky nav makes Chromium's occlusion culling drop a nav-high strip from the bottom of the #gl canvas */
+nav{opacity:.999}
+/* index: an open window onto the full-page scene (#gl), so each piece's animation plays behind its own button */
+section#index{background:none}
+#index h2 small{color:var(--ink);background:var(--paper);border:2px solid var(--ink);padding:8px 12px;width:fit-content;max-width:62ch}
+#index .note{color:var(--ink);background:var(--paper);padding:6px 10px;width:fit-content}
+#index .shows button{padding:clamp(18px,2.6vw,30px) 8px;background:none}
+#index .shows button:hover,#index .shows button:focus-visible{background:none}
+#index .shows button:focus-visible{outline:3px solid var(--ink);outline-offset:-5px}
+#index .shows .code,#index .shows .meta,#index .shows .tt{justify-self:start;background:var(--paper);padding:6px 10px}
+#index .shows button:hover>span,#index .shows button:focus-visible>span{background:var(--lime)}
+#index .shows button.on>span{background:var(--ink);color:var(--aqua)}
+#index .shows .on .tt span{color:var(--paper)}
+@media(min-width:701px){#index .shows button{grid-template-columns:9.5em minmax(0,1fr) 15em 6.5em}}
 .dark{background:var(--ink)!important;color:var(--paper)}
 .dark h2 small,.dark .midi,.dark th{color:#bdbdb6}
 .dark h2 span{background:var(--lime);color:var(--ink)}
@@ -295,7 +309,7 @@ footer{background:var(--ink);padding:28px max(5vw,16px);display:flex;flex-wrap:w
 
   <section class="band panel" id="index">
     <div class="wrap">
-      <h2><span>Index</span><small>The work is the performance. Pick a piece and the background switches to its scene and settings.</small></h2>
+      <h2><span>Index</span><small>The work is the performance. Pick a piece and its scene plays right here, behind the list.</small></h2>
       <ul class="shows" id="shows"></ul>
       <p class="note">Sample listings: titles, dates and venues to be announced. SHOW_001 Hyperminor Groove is on view above.</p>
     </div>
@@ -462,7 +476,7 @@ function syncUI(){
 function setShow(i){
   const s=SHOWS[i];st.scene=s.scene;st.p=s.p.slice();st.flash=1;
   $('hShow').textContent=s.code;$('hScene').textContent=SCENES[s.scene];
-  document.querySelectorAll('.shows button').forEach(b=>b.classList.toggle('on',+b.dataset.i===i));
+  document.querySelectorAll('.shows button').forEach(b=>{const on=+b.dataset.i===i;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
   syncUI();if(st.audio)hit(0);
 }
 $('shows').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setShow(+b.dataset.i)});
