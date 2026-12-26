@@ -190,6 +190,15 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px soli
 #out{display:none;margin-top:20px;max-width:860px;border:2px solid var(--ink);background:var(--lime);padding:16px;white-space:pre-wrap;font:14px/1.6 var(--mono)}
 #out.show{display:block}
 footer{background:var(--ink);padding:28px max(5vw,16px);display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font:12px/1.5 var(--mono);color:var(--aqua)}
+/* contact: form on the left, clamshell phone (phone.js) on the right */
+#ct{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,380px);grid-template-areas:"head phone" "form phone";grid-template-rows:auto 1fr;column-gap:clamp(24px,4vw,64px)}
+.cthead{grid-area:head}.ctform{grid-area:form}
+#phone{grid-area:phone;position:relative;height:clamp(520px,78vh,680px);align-self:center}
+#phone svg{position:absolute;inset:0;width:100%;height:100%}
+#phone3d{position:absolute;z-index:5;pointer-events:none;display:block}
+#ct.nophone{grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "form"}
+#ct.nophone #phone{display:none}
+@media(max-width:900px){#ct{grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "phone" "form";grid-template-rows:none}#phone{height:340px;margin-top:24px;width:100%;max-width:420px;justify-self:center}#ct form{margin-top:16px}}
 /* performance + about */
 #work{background:var(--ink)!important;color:var(--paper)}
 .perf{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1fr);gap:28px;margin-top:32px;align-items:start}
@@ -394,9 +403,15 @@ footer{background:var(--ink);padding:28px max(5vw,16px);display:flex;flex-wrap:w
   </section>
 
   <section class="band panel" id="contact">
-    <div class="wrap">
+    <div class="wrap" id="ct">
+      <div class="cthead">
       <h2><span>Contact</span><small>Bookings, VJ collaborations, festivals and installation commissions. Write to <a href="mailto:sisyphuscavity@gmail.com">sisyphuscavity@gmail.com</a>, or fill in the form and it opens a ready-made email.</small></h2>
       <p style="margin:20px 0 0"><a class="btn hot mail" href="mailto:sisyphuscavity@gmail.com">✉ sisyphuscavity@gmail.com</a></p>
+      </div>
+      <div id="phone" role="img" aria-label="A mint green clamshell phone. It keeps turning slowly and flips open when you pick a field in the form.">
+        <svg viewBox="0 0 320 480" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><g fill="#5CF2D6" fill-opacity=".82" stroke="#2fcfb4"><path d="M40 40h40v40h-40z"/><path d="M80 40h40v40h-40z"/><path d="M80 80h40v40h-40z"/><path d="M120 80h40v40h-40z"/><path d="M0 120h40v40h-40z"/><path d="M40 120h40v40h-40z"/><path d="M40 160h40v40h-40z"/><path d="M240 120h40v40h-40z"/><path d="M280 120h40v40h-40z"/><path d="M280 160h40v40h-40z"/><path d="M240 160h40v40h-40z"/><path d="M240 200h40v40h-40z"/><path d="M0 320h40v40h-40z"/><path d="M40 320h40v40h-40z"/><path d="M40 360h40v40h-40z"/><path d="M80 360h40v40h-40z"/><path d="M80 400h40v40h-40z"/><path d="M120 400h40v40h-40z"/><path d="M240 360h40v40h-40z"/><path d="M240 400h40v40h-40z"/><path d="M280 400h40v40h-40z"/><path d="M200 400h40v40h-40z"/><path d="M200 440h40v40h-40z"/></g><path d="M40 200h40v80h-40zM240 80h24v80h-24zM200 440h80v24h-80z" fill="#0A0A0A"/></svg>
+      </div>
+      <div class="ctform">
       <form id="form">
         <label>Name / organisation<input id="fName" required autocomplete="name"></label>
         <label>Format<select id="fType"><option>SHOW live audio-visual set</option><option>RITUAL long-form installation</option><option>SIGNAL VJ collaboration</option><option>CROWD participatory show</option></select></label>
@@ -406,6 +421,7 @@ footer{background:var(--ink);padding:28px max(5vw,16px);display:flex;flex-wrap:w
         <div class="full cta"><button class="btn hot" type="submit">SEND BOOKING EMAIL</button></div>
       </form>
       <div id="out"><span class="m" style="display:block;margin-bottom:8px">If your mail app did not open, copy this and send it to sisyphuscavity@gmail.com</span><span id="outTxt"></span><br><button class="btn" id="copy" type="button" style="margin-top:12px">COPY</button></div>
+      </div>
     </div>
   </section>
 </main>
@@ -862,5 +878,6 @@ v.addEventListener('play',()=>{if(st.audio)setSound(false)});})();
 }
 
 </script>
+<script src="phone.js"></script>
 </body>
 </html>
