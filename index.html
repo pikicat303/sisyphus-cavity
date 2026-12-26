@@ -39,19 +39,28 @@ main,footer{position:relative;z-index:1}
 .band{padding:clamp(40px,6vw,96px) max(5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
 /* hero */
-.hero{position:relative;min-height:calc(100svh - 52px);display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:24px;padding-bottom:max(3vw,24px)}
+.hero{position:relative;min-height:calc(100svh - 52px);display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:24px;padding-bottom:max(3vw,56px)}
 #blocks{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .hero>div,.hero>aside{position:relative}
 .brand{font:800 14px/1 var(--mono);display:inline-block;background:var(--ink);color:var(--aqua);padding:6px 8px;margin-bottom:16px}
 .head{position:relative;margin:0}
-.head .l{display:block;font:800 clamp(46px,10.5vw,156px)/.92 var(--mono);letter-spacing:-.04em;text-transform:uppercase;color:transparent;-webkit-text-stroke:clamp(1.5px,.25vw,3px) var(--ink)}
+.head .l{display:block;font:800 clamp(46px,min(10.5vw,(100svh - 430px)/3.68),156px)/.92 var(--mono);letter-spacing:-.04em;text-transform:uppercase;color:transparent;-webkit-text-stroke:clamp(1.5px,.25vw,3px) var(--ink)}
 .head .l.f{color:var(--ink);-webkit-text-stroke:0}
+/* scenes with solid black shapes: keep the black line readable with a paper edge */
+body:is([data-scene="1"],[data-scene="2"],[data-scene="3"],[data-scene="4"]) .head>.l.f{-webkit-text-stroke:.12em var(--paper);paint-order:stroke fill}
+body:is([data-scene="1"],[data-scene="2"],[data-scene="3"],[data-scene="4"]) .q1{background:var(--paper);padding:4px 6px}
 .head .ov{position:absolute;inset:0;transform:translate(.09em,.13em);pointer-events:none}
 .head .ov .l{color:var(--lime);-webkit-text-stroke:0;mix-blend-mode:multiply;opacity:0}
 .head .ov .l.on{opacity:.9}
 .tag{font-size:clamp(16px,1.8vw,19px);margin:20px 0;max-width:32em;background:var(--paper);border:2px solid var(--ink);padding:10px 14px;width:fit-content}
 .tag .m{display:block;font-size:13px;color:var(--mut);margin-top:4px}
 .cta{display:flex;flex-wrap:wrap;gap:12px}
+/* the play button is backlit in lime until the sound is on, then the light settles */
+#enter{position:relative}
+.hero .cta{isolation:isolate}.hero .tag{position:relative;z-index:1}
+#enter::before{content:"";position:absolute;inset:-2px;z-index:-1;pointer-events:none;box-shadow:0 0 0 5px var(--lime),0 0 20px 12px var(--lime),0 0 60px 26px rgba(70,240,0,.8);animation:backlit 1.8s ease-in-out infinite}
+#enter.on::before{animation:none;opacity:.45}
+@keyframes backlit{0%,100%{opacity:1}50%{opacity:.5}}
 .q{position:absolute;font:12px/1.35 var(--mono);max-width:15em;pointer-events:none}
 .q1{top:8%;right:6%;text-align:right}
 .q2{top:38%;right:2%;writing-mode:vertical-rl;max-width:none;height:16em;background:var(--aqua);padding:6px 2px}
@@ -82,6 +91,20 @@ h2 small{display:block;font:400 15px/1.5 "Noto Sans",sans-serif;color:var(--mut)
 .shows .tt span{display:block;font:400 14px/1.5 "Noto Sans",sans-serif;margin-top:6px}
 .shows .meta{font:13px/1.4 var(--mono);white-space:nowrap}
 .shows .on{background:var(--aqua)}
+/* an opaque sticky nav makes Chromium's occlusion culling drop a nav-high strip from the bottom of the #gl canvas */
+nav{opacity:.999}
+/* index: an open window onto the full-page scene (#gl), so each piece's animation plays behind its own button */
+section#index{background:none}
+#index h2 small{color:var(--ink);background:var(--paper);border:2px solid var(--ink);padding:8px 12px;width:fit-content;max-width:62ch}
+#index .note{color:var(--ink);background:var(--paper);padding:6px 10px;width:fit-content}
+#index .shows button{padding:clamp(18px,2.6vw,30px) 8px;background:none}
+#index .shows button:hover,#index .shows button:focus-visible{background:none}
+#index .shows button:focus-visible{outline:3px solid var(--ink);outline-offset:-5px}
+#index .shows .code,#index .shows .meta,#index .shows .tt{justify-self:start;background:var(--paper);padding:6px 10px}
+#index .shows button:hover>span,#index .shows button:focus-visible>span{background:var(--lime)}
+#index .shows button.on>span{background:var(--ink);color:var(--aqua)}
+#index .shows .on .tt span{color:var(--paper)}
+@media(min-width:701px){#index .shows button{grid-template-columns:9.5em minmax(0,1fr) 15em 6.5em}}
 .dark{background:var(--ink)!important;color:var(--paper)}
 .dark h2 small,.dark .midi,.dark th{color:#bdbdb6}
 .dark h2 span{background:var(--lime);color:var(--ink)}
@@ -207,7 +230,7 @@ footer{background:var(--ink);padding:28px max(5vw,16px);display:flex;flex-wrap:w
 #skip{position:absolute;right:max(5vw,16px);bottom:18px}
 @media(max-width:900px){.console,.mani{grid-template-columns:minmax(0,1fr)}.q2{display:none}}
 @media(max-width:700px){.hero{grid-template-columns:minmax(0,1fr)}.hud{width:100%}.q1{display:none}.shows button{grid-template-columns:minmax(0,1fr) auto;gap:6px 12px}.shows .code{grid-column:1/-1}.shows .fmt{display:none}form{grid-template-columns:minmax(0,1fr)}.sl{grid-template-columns:6.5em minmax(0,1fr) 2.6em}#itooth{margin-left:-45px;top:62%}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.dot.on,#itxt .c{animation:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.dot.on,#itxt .c,#enter::before{animation:none}}
 </style>
 </head>
 <body>
@@ -244,7 +267,7 @@ footer{background:var(--ink);padding:28px max(5vw,16px);display:flex;flex-wrap:w
       </h1>
       <p class="tag">Audio-visual experiments. Push the stone uphill, watch it roll back down; every fall is a new show.<span class="m">AUDIO-VISUAL EXPERIMENTS · TAIPEI</span></p>
       <div class="cta">
-        <button class="btn hot" id="enter" type="button">▶ PUSH THE STONE</button>
+        <button class="btn hot" id="enter" type="button" aria-pressed="false" aria-label="Push the stone: play music">▶ PUSH THE STONE</button>
         <a class="btn" href="#index">VIEW INDEX</a>
       </div>
     </div>
@@ -295,7 +318,7 @@ footer{background:var(--ink);padding:28px max(5vw,16px);display:flex;flex-wrap:w
 
   <section class="band panel" id="index">
     <div class="wrap">
-      <h2><span>Index</span><small>The work is the performance. Pick a piece and the background switches to its scene and settings.</small></h2>
+      <h2><span>Index</span><small>The work is the performance. Pick a piece and its scene plays right here, behind the list.</small></h2>
       <ul class="shows" id="shows"></ul>
       <p class="note">Sample listings: titles, dates and venues to be announced. SHOW_001 Hyperminor Groove is on view above.</p>
     </div>
@@ -460,9 +483,9 @@ function syncUI(){
   st.bpm=Math.round(70+st.p[0]*100);$('hBpm').textContent=st.bpm;
 }
 function setShow(i){
-  const s=SHOWS[i];st.scene=s.scene;st.p=s.p.slice();st.flash=1;
+  const s=SHOWS[i];st.scene=s.scene;document.body.dataset.scene=s.scene;st.p=s.p.slice();st.flash=1;
   $('hShow').textContent=s.code;$('hScene').textContent=SCENES[s.scene];
-  document.querySelectorAll('.shows button').forEach(b=>b.classList.toggle('on',+b.dataset.i===i));
+  document.querySelectorAll('.shows button').forEach(b=>{const on=+b.dataset.i===i;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
   syncUI();if(st.audio)hit(0);
 }
 $('shows').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setShow(+b.dataset.i)});
@@ -531,10 +554,11 @@ function setSound(on){
   if(on){ac.resume().catch(()=>{});master.gain.setTargetAtTime(.8,ac.currentTime,.3);nextT=ac.currentTime+.05}
   else master.gain.setTargetAtTime(0,ac.currentTime,.1);
   $('snd').textContent=on?'SOUND ON':'SOUND OFF';$('snd').classList.toggle('on',on);$('snd').setAttribute('aria-pressed',on);
+  $('enter').textContent=on?'■ PUSHING':'▶ PUSH THE STONE';$('enter').classList.toggle('on',on);$('enter').setAttribute('aria-pressed',on);
   $('hState').textContent=on?'LIVE':'MUTED';$('dot').classList.toggle('on',on);
 }
 $('snd').addEventListener('click',()=>setSound(!st.audio));
-$('enter').addEventListener('click',()=>{setSound(true);st.flash=1;$('enter').textContent='■ PUSHING'});
+$('enter').addEventListener('click',()=>{setSound(!st.audio);if(st.audio)st.flash=1});
 $('pads').addEventListener('pointerdown',e=>{const b=e.target.closest('.pad');if(b){if(!st.audio)setSound(true);hit(+b.dataset.i);sel(+b.dataset.i)}});
 function sel(i){
   if(i<4)st.mat=i;else st.pal=i-4;
@@ -694,24 +718,72 @@ float dist(vec2 p,vec2 a,float t){
   float sc=mix(.9,2.2,DEN);
   float f=field(p*sc,t);
   float dm=length(p-M*a);f+=.22*exp(-dm*dm*7.);
-  if(MODE>1.5&&MODE<2.5)f+=.12*sin(dm*mix(14.,40.,DEN)-t*3.);
   float thr=.56-L*.12-B*.12;
   float g=fbm(p*sc*3.2+t*.03);
   return min(f-thr,(.70-g)*.55);
 }
+/* one scene per piece: each has its own shape, colours and way of moving */
+/* 1 PIXEL, CROWD_001: three rows of pixel people jumping */
+vec3 crowd(vec2 uv,vec3 paper,float t){
+  float cs=mix(64.,18.,DEN);vec2 g=uv*R/cs,c=floor(g);float rows=R.y/cs;vec3 col=paper;
+  float cf=h(c+floor(t*1.5)*7.);if(cf>.965)col=cf>.985?RED:ORNG;
+  for(int i=0;i<3;i++){float f=float(i),id=h(vec2(c.x*1.7+f*31.,f+3.));
+    float jump=abs(sin(t*(2.2+id)+id*6.28))*(.07+.10*WRP+.10*B);
+    float top=floor((.86-f*.27+(id-.5)*.16+jump+.12*exp(-pow((c.x/rows-M.x*R.x/R.y)*4.,2.)))*rows);
+    vec3 body=i==0?BLUE:i==1?PINK:AQUA;
+    if(c.y<top)col=mix(body,LIME,i==2?step(.86,h(c+f)):0.);
+    if(c.y==top)col=i==2?vec3(.04):i==1?RED:MINT;}
+  vec2 e=fract(g);return col*(1.-.22*step(.94,max(e.x,e.y)));
+}
+/* 2 RING, SIGNAL_001: a ringed stone rolling down striped slopes */
+vec3 downhill(vec2 p,vec2 a,vec3 paper,float t){
+  float k=min(.72/a.x,1.6),rad=min(.27,a.x*.36),x=mod(t*.42,a.x+rad*2.4)-rad*1.2;
+  vec2 q=p-vec2(x,1.-k*x);float r=length(q);
+  float s=(p.y+k*p.x)/sqrt(1.+k*k)+(fbm(p*2.+t*.1)-.5)*WRP*.35-.16*exp(-r*r*9.);
+  float v=s*mix(5.,13.,DEN)+t*.45,id=floor(v),w=.2+.16*h(vec2(id,2.))+B*.06;
+  vec3 col=mix(paper,h(vec2(id,5.))>.74?ORNG:BLUE,1.-smoothstep(w-.03,w+.03,abs(fract(v)-.5)));
+  if(r<rad){float n1=r/rad;col=mod(floor(n1*7.-t*1.2),2.)<.5?paper:mix(RED,PINK,step(.62,n1));
+    float an=-x/rad;for(int i=0;i<3;i++){float b=an+float(i)*2.1;vec2 hc=vec2(cos(b),sin(b))*rad*(.38+.14*float(i));if(length(q-hc)<rad*(.17-.03*float(i)))col=vec3(.04);}
+    if(n1>.955)col=vec3(.04);}
+  return col;
+}
+/* 3 DOT, RITUAL_001: red halftone slowly eaten by black cavities */
+vec3 decay(vec2 p,vec2 a,vec3 paper,float t){
+  float cs=mix(.048,.018,DEN);mat2 m=mat2(.866,.5,-.5,.866);vec2 g=m*p/cs,c=(floor(g)+.5)*cs*m;
+  float cav=9.;for(int i=0;i<5;i++){float f=float(i);vec2 o=vec2(h(vec2(f,1.)),h(vec2(f,9.)))*a+.05*vec2(sin(t*.5+f),cos(t*.4+f*2.));
+    cav=min(cav,length(c-o)-(.13+.10*sin(t*.7+f*1.9))-(fbm(c*7.+f)-.5)*(.08+WRP*.22));}
+  float grow=.24+.26*fbm(c*2.4-t*.08)+B*.05;
+  float in1=smoothstep(.03,-.03,cav),rim=smoothstep(.09,.03,cav)*(1.-in1);
+  float r=mix(grow,mix(.3,.76,smoothstep(0.,-.09,cav)),in1)*(1.-.75*rim);
+  vec3 dc=mix(RED,vec3(.04),step(.5,in1));
+  return mix(mix(paper,PINK,.75),dc,1.-smoothstep(r-.05,r+.05,length(fract(g)-.5)));
+}
+/* 4 STATIC, FRAG_017: the same small fall printed in ink again and again, each copy late */
+vec3 again(vec2 uv,vec2 a,vec3 paper,float t){
+  float n0=floor(mix(2.,5.,DEN)),cell=1./n0;vec2 p=uv*a/cell,id=floor(p),f=fract(p)-.5;
+  float ph=fract(t*.45-id.x*.13+id.y*.21);f.y+=pow(ph,1.7)*1.5-.75;f.x+=(h(id)-.5)*.2;
+  float r=.27+.10*(n(f*6.+id*3.)-.5),gr=h(floor(uv*R/2.)+floor(t*9.));
+  vec3 col=paper;
+  if(length(f-vec2(.05+WRP*.05,-.03))<r)col=LIME;
+  if(length(f+vec2(.04+WRP*.03,0.))<r&&gr>.35)col=AQUA;
+  if(length(f)<r&&gr>.10+.55*smoothstep(-.2,.3,f.x+f.y))col=vec3(.04);
+  float bar=h(vec2(floor(uv.y*70.),floor(t*3.)));if(bar>.95)col=mix(col,gr>.45?vec3(.04):paper,.85);
+  vec2 e=abs(fract(p)-.5);if(max(e.x,e.y)>.492)col=vec3(.04);
+  return mix(col,vec3(.04),step(.93,gr)*.35);
+}
 void main(){
   vec2 uv=gl_FragCoord.xy/R;float t=T;vec2 a=vec2(R.x/R.y,1.);
-  float row=floor(uv.y*48.),tk=floor(t*10.);
-  float gk=step(1.-(.02+WRP*.18+B*.25+(MODE>3.5?.25:0.)),h(vec2(row,tk)));
+  /* row glitch: strong in STATIC, light in BLOB, none in the others */
+  float ga=MODE<.5?1.:MODE>3.5?1.6:0.,row=floor(uv.y*48.),tk=floor(t*(MODE>3.5?5.:10.));
+  float gk=step(1.-(.02+WRP*.18+B*.25)*ga,h(vec2(row,tk)));
   uv.x+=(h(vec2(row*1.3,tk))-.5)*.12*gk*(.25+WRP);
   vec2 p=uv*a;
-  vec3 paper=vec3(.957,.957,.945)*(.965+.06*n(p*9.)+.02*n(p*40.));
-  float bw=.03+F*.02;vec3 col;
-  if(MODE<.5||(MODE>1.5&&MODE<2.5)){col=ramp(paper,dist(p,a,t),bw);}
-  else if(MODE<1.5){float cs=mix(64.,18.,DEN);vec2 c=(floor(uv*R/cs)+.5)*cs/R;float d=dist(c*a,a,t);vec2 e=fract(uv*R/cs);float edge=step(.94,max(e.x,e.y));
-    col=paper;if(d>0.){col=mix(AQUA,LIME,step(.85,h(floor(uv*R/cs)+floor(t*2.))));col=mix(col,col*.72,edge);}else if(d>-bw*1.5){col=ramp(paper,d,bw);}}
-  else if(MODE<3.5){float cs=mix(30.,9.,DEN);vec2 gp=uv*R/cs;vec2 c=(floor(gp)+.5)*cs/R;float d=dist(c*a,a,t);vec3 dc=ramp(paper,d,bw*1.4);float r=clamp(.18+d*3.+L*.15,.08,.56);col=mix(paper,dc,1.-smoothstep(r-.06,r+.06,length(fract(gp)-.5)));}
-  else{float d=dist(p,a,t*1.6);col=ramp(paper,d,bw);float ln=floor(uv.y*R.y/3.);col=mix(col,vec3(.04),step(.985,h(vec2(ln,floor(t*24.))))*.8);}
+  vec3 paper=vec3(.957,.957,.945)*(.965+.06*n(p*9.)+.02*n(p*40.)),col;
+  if(MODE<.5)col=ramp(paper,dist(p,a,t),.03+F*.02);
+  else if(MODE<1.5)col=crowd(uv,paper,t);
+  else if(MODE<2.5)col=downhill(p,a,paper,t);
+  else if(MODE<3.5)col=decay(p,a,paper,t);
+  else col=again(uv,a,paper,t);
   float k=clamp(COL*1.2,0.,1.);float lum=dot(col,vec3(.3,.59,.11));col=mix(vec3(lum),col,k);
   col=mix(col,LIME*paper,F*.35);
   col+=(h(gl_FragCoord.xy+fract(t*7.)*91.)-.5)*.045;
