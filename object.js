@@ -171,8 +171,8 @@ float win(vec2 p){float r=length(p),c=min(3.,floor(fract(atan(p.y,p.x)/P)*4.)),j
   /* the OLED */
   const oc=document.createElement('canvas');oc.width=752;oc.height=384;const og=oc.getContext('2d'),ot=new THREE.CanvasTexture(oc);ot.encoding=THREE.sRGBEncoding;ot.anisotropy=8;
   put('oled',new THREE.Mesh(new THREE.PlaneGeometry(47,24),new THREE.MeshBasicMaterial({map:ot}))).position.set(38,-54,21.06);
-  /* words already on the site (Camus). Swap in real lyrics here: [line, line] */
-  const WORDS=[['ONE MUST IMAGINE','SISYPHUS HAPPY'],['IL FAUT IMAGINER','SISYPHE HEUREUX']],LINE=4600;
+  /* placeholder words until there are real lyrics. Swap them in here: [line, line] */
+  const WORDS=[['EVERY STONE','HAS A CAVITY'],['LYRICS GO HERE','PLACEHOLDER']],LINE=4600;
   let drawn='';
   function words(t){const n=Math.floor(t/LINE)%WORDS.length,k=Math.min(1,(t%LINE)/(LINE*.78)),b=oled<.02?0:Math.round(oled*10)/10,id=b?n+'|'+Math.round(k*60)+'|'+b:'off';if(id===drawn)return;drawn=id;
     og.globalAlpha=1;og.fillStyle='#0b0e0f';og.fillRect(0,0,752,384);if(b){og.globalAlpha=b;og.font='700 62px "JetBrains Mono",ui-monospace,monospace';og.textAlign='left';og.textBaseline='middle';
