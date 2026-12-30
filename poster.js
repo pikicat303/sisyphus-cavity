@@ -88,7 +88,7 @@ if(!RM){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting
     [...l.open].slice(l.max).forEach(i=>flip(l,i))});
   const pick=a=>a[Math.floor(Math.random()*a.length)];
   const step=l=>{if(!l.max||!l.at.length)return;
-    const want=Math.min(l.max,l.at.length*.75);
+    const want=Math.min(l.max,Math.ceil(l.at.length*.5));
     for(let n=Math.random()<.35?2:1;n--;){const open=[...l.open],shut=l.at.filter(i=>!l.open.has(i));
       if(open.length&&(open.length>=want||!shut.length||Math.random()<open.length/(want+1)))flip(l,pick(open));else if(shut.length)flip(l,pick(shut))}};
   let tm=0,rz=0;
