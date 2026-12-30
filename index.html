@@ -4,20 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sisyphus cavity</title>
-<meta name="claude:search" content="An interactive audio-visual website for an experimental VJ and new-media brand called Sisyphus cavity. It opens with an animated title, One must imagine Sisyphus happy, over a thermal-contour WebGL field, and a 3D decayed tooth, modelled from a photo, spins 360 degrees and keeps tumbling down as you scroll; touching it with the cursor knocks it to the screen edge. Pixel-block collage poster style with outline mono type, mint and aqua blocks, a show index, a live console with hardware-style faders over a live thermal field, material and colour pads, keyboard and MIDI, a manifesto and a booking form.">
+<meta name="claude:search" content="An interactive audio-visual website for an experimental VJ and new-media brand called Sisyphus cavity. It opens with an animated title, Every stone has a cavity, over a thermal-contour WebGL field, and a 3D decayed tooth, modelled from a photo, spins 360 degrees and keeps tumbling down as you scroll; touching it with the cursor knocks it to the screen edge. Overgrown poster style: black mono type on yellow bars, pixel blocks, broken rings, moss, mushrooms and peeling aqua paint, with a show index, a live console with hardware-style faders over a live thermal field, material and colour pads, keyboard and MIDI, a typographic manifesto and a booking form.">
 <link rel="stylesheet" href="https://use.typekit.net/rvp8iql.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700;800&family=Noto+Sans:wght@400;900&display=swap" rel="stylesheet">
 <style>
-/* VOICE occasion: an exhibition poster for an absurdist audio-visual act, playful and uneasy
-   IDEA a crumpled collage poster about Sisyphus: thermal blobs, pixel blocks, outline type; the tooth is the boulder that keeps falling
+/* VOICE occasion: an exhibition poster for an audio-visual act, playful and uneasy
+   IDEA a crumpled collage poster about Sisyphus: thermal blobs, yellow bars, pixel blocks, moss and peeling paint (poster.css, poster.js); the tooth is the boulder that keeps falling
    PICTURE full-bleed WebGL thermal-contour field + aqua pixel-block layer + a falling decayed tooth driven by scroll
    COLOUR crumpled PAPER #F4F4F1, INK #0A0A0A, MINT #DCF7D6, AQUA #5CF2D6, LIME #7CFF3A, thermal BLUE #2F6FDC PINK #F3A3D6 RED #E5402B ORANGE #F28A3C
    TYPE Slight Chance Mono (installed locally by the owner) with JetBrains Mono fallback; Noto Sans for body copy
    LAYOUT laptop: headline stacked left over the field, HUD bottom-right, tooth falling right of centre; phone: stacked */
 :root{color-scheme:light;--paper:#F4F4F1;--ink:#0A0A0A;--mint:#DCF7D6;--aqua:#5CF2D6;--lime:#7CFF3A;--blue:#2F6FDC;--pink:#F3A3D6;--red:#E5402B;--orange:#F28A3C;--mut:#4d4d48;
 --mono:"Slight Chance Mono","SlightChanceMono","slight-chance-mono","JetBrains Mono",ui-monospace,monospace;
---crumple:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='700' height='700'><filter id='f'><feTurbulence type='fractalNoise' baseFrequency='.011' numOctaves='5' seed='17'/><feDiffuseLighting lighting-color='%23f6f6f3' surfaceScale='2.4'><feDistantLight azimuth='235' elevation='62'/></feDiffuseLighting></filter><rect width='100%' height='100%' filter='url(%23f)'/></svg>")}
+--crumple:url(paper.webp) 0 0/420px 420px}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:64px;scroll-behavior:smooth}
 body{margin:0;font-synthesis:none;background:var(--paper) var(--crumple);color:var(--ink);font:16px/1.6 "Noto Sans",var(--mono);overflow-x:clip}
@@ -40,8 +40,7 @@ main,footer{position:relative;z-index:1}
 .wrap{max-width:1240px;margin:0 auto}
 /* hero */
 .hero{position:relative;min-height:calc(100svh - 52px);display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:24px;padding-bottom:max(3vw,24px)}
-#blocks{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.hero>div,.hero>aside{position:relative}
+.hero>div{position:relative}
 .brand{font:800 14px/1 var(--mono);display:inline-block;background:var(--ink);color:var(--aqua);padding:6px 8px;margin-bottom:16px}
 .head{position:relative;margin:0}
 .head .l{display:block;font:800 clamp(46px,10.5vw,156px)/.92 var(--mono);letter-spacing:-.04em;text-transform:uppercase;color:transparent;-webkit-text-stroke:clamp(1.5px,.25vw,3px) var(--ink)}
@@ -63,7 +62,6 @@ body:is([data-scene="1"],[data-scene="3"],[data-scene="4"],[data-scene="5"]) .q1
 @keyframes backlit{0%,100%{opacity:1}50%{opacity:.5}}
 .q{position:absolute;font:12px/1.35 var(--mono);max-width:15em;pointer-events:none}
 .q1{top:8%;right:6%;text-align:right}
-.q2{top:38%;right:2%;writing-mode:vertical-rl;max-width:none;height:16em;background:var(--aqua);padding:6px 2px}
 .hud{background:var(--ink);color:var(--aqua);padding:16px;width:min(290px,100%);font:12px/1.7 var(--mono)}
 .hud .row{display:flex;justify-content:space-between;gap:12px}
 .hud .v{color:var(--paper);white-space:nowrap}
@@ -80,8 +78,6 @@ body:is([data-scene="1"],[data-scene="3"],[data-scene="4"],[data-scene="5"]) .q1
 /* sections */
 section.panel{background:var(--paper) var(--crumple);border-top:2px solid var(--ink)}
 h2{font:800 clamp(34px,5.4vw,64px)/1 var(--mono);letter-spacing:-.03em;margin:0 0 8px;text-transform:uppercase}
-h2 span{background:var(--aqua);padding:0 .1em}
-h2 small{display:block;font:400 15px/1.5 "Noto Sans",sans-serif;color:var(--mut);margin-top:12px;letter-spacing:0;text-transform:none}
 .note{font:12px/1.5 var(--mono);color:var(--mut);margin:16px 0 0}
 .shows{list-style:none;margin:32px 0 0;padding:0;border-top:2px solid var(--ink)}
 .shows button{width:100%;display:grid;grid-template-columns:9.5em minmax(0,1fr) 9em 6.5em;gap:16px;align-items:center;text-align:left;background:none;border:0;border-bottom:2px solid var(--ink);padding:18px 8px;min-height:44px}
@@ -95,7 +91,6 @@ h2 small{display:block;font:400 15px/1.5 "Noto Sans",sans-serif;color:var(--mut)
 nav{opacity:.999}
 /* index: an open window onto the full-page scene (#gl), so each piece's animation plays behind its own button */
 section#index{background:none}
-#index h2 small{color:var(--ink);background:var(--paper);border:2px solid var(--ink);padding:8px 12px;width:fit-content;max-width:62ch}
 #index .note{color:var(--ink);background:var(--paper);padding:6px 10px;width:fit-content}
 #index .shows button{padding:clamp(18px,2.6vw,30px) 8px;background:none}
 #index .shows button:hover,#index .shows button:focus-visible{background:none}
@@ -106,8 +101,7 @@ section#index{background:none}
 #index .shows .on .tt span{color:var(--paper)}
 @media(min-width:701px){#index .shows button{grid-template-columns:9.5em minmax(0,1fr) 15em 6.5em}}
 .dark{background:var(--ink)!important;color:var(--paper)}
-.dark h2 small,.dark .midi,.dark th{color:#bdbdb6}
-.dark h2 span{background:var(--lime);color:var(--ink)}
+.dark .midi,.dark th{color:#bdbdb6}
 .console{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;margin-top:32px}
 .sl{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3em;align-items:center;gap:12px;margin-bottom:14px;font:13px/1.3 var(--mono)}
 .sl label span{display:block;color:#bdbdb6;font-size:11px}
@@ -121,7 +115,6 @@ input[type=range]:focus-visible::-webkit-slider-thumb{background:var(--lime)}
 #live{position:relative;overflow:hidden;--c1:#2F6FDC;--c2:#F3A3D6;--c3:#E5402B;--c4:#F28A3C;--c5:#DCF7D6}
 #lfx{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:0;pointer-events:none}
 #live .wrap{position:relative;z-index:1}
-#live h2 small{background:rgba(10,10,10,.8);padding:8px 10px;max-width:70ch}
 #live .midi{text-shadow:0 1px 3px #000,0 0 8px #000}
 .padh b{color:var(--paper)}
 .fd label,.fd output{background:rgba(10,10,10,.78);padding:5px 0}
@@ -174,14 +167,6 @@ input[type=range]:focus-visible::-webkit-slider-thumb{background:var(--lime)}
 table{border-collapse:collapse;width:100%;font:13px/1.4 var(--mono);margin-top:20px}
 th,td{text-align:left;padding:8px 10px 8px 0;border-bottom:1px solid #444;white-space:nowrap}
 th{font-weight:400}
-#manifesto{background:var(--mint) var(--crumple);background-blend-mode:multiply}
-.mani{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:48px;align-items:start}
-.mani p.big{font:900 clamp(26px,3.6vw,44px)/1.3 "Noto Sans",sans-serif;margin:0}
-.mani p.big em{font-style:normal;background:var(--aqua)}
-.mani p.fr{font:14px/1.5 var(--mono);margin:20px 0 0}
-.mani ol{margin:0;padding-left:1.4em}
-.mani li{margin-bottom:14px;font-weight:700}
-.mani li span{display:block;font-weight:400;font-size:14px}
 form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:32px;max-width:860px}
 form label{display:grid;gap:6px;font:12px/1.3 var(--mono)}
 form .full{grid-column:1/-1}
@@ -214,8 +199,6 @@ footer{background:var(--ink);padding:28px max(5vw,16px);display:flex;flex-wrap:w
 .chap time{color:var(--lime)}.chap button:hover time,.chap button.on time,.chap button:focus-visible time{color:var(--ink)}
 #about{background:var(--paper) var(--crumple)}
 .bio{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:48px;align-items:start;margin-top:24px}
-.bio .lead{font:900 clamp(22px,2.8vw,34px)/1.3 "Noto Sans",sans-serif;margin:0 0 24px}
-.bio .lead em{font-style:normal;background:var(--lime)}
 .bio p{max-width:62ch;margin:0 0 16px}
 .facts{border:2px solid var(--ink);background:var(--mint);padding:18px;font:13px/1.6 var(--mono)}
 .facts dl{margin:0;display:grid;grid-template-columns:minmax(0,1fr);gap:2px}
@@ -275,10 +258,11 @@ footer{background:var(--ink);padding:28px max(5vw,16px);display:flex;flex-wrap:w
 @keyframes drop{0%{transform:translateY(-140vh) rotate(-30deg)}80%{transform:translateY(-20%) rotate(8deg)}90%{transform:translateY(-34%) rotate(4deg)}100%{transform:translateY(-20%) rotate(6deg)}}
 #ilab{position:absolute;left:max(5vw,16px);bottom:24px;font:700 13px/1.4 var(--mono)}
 #skip{position:absolute;right:max(5vw,16px);bottom:18px}
-@media(max-width:900px){.console,.mani{grid-template-columns:minmax(0,1fr)}.q2{display:none}}
+@media(max-width:900px){.console{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:700px){.hero{grid-template-columns:minmax(0,1fr)}.hud{width:100%}.q1{display:none}.shows button{grid-template-columns:minmax(0,1fr) auto;gap:6px 12px}.shows .code{grid-column:1/-1}.shows .fmt{display:none}form{grid-template-columns:minmax(0,1fr)}.sl{grid-template-columns:6.5em minmax(0,1fr) 2.6em}#itooth{margin-left:-45px;top:62%}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.dot.on,#itxt .c,#enter::before{animation:none}}
 </style>
+<link rel="stylesheet" href="poster.css">
 </head>
 <body>
 <div id="intro" role="dialog" aria-label="Intro animation">
@@ -304,22 +288,22 @@ footer{background:var(--ink);padding:28px max(5vw,16px);display:flex;flex-wrap:w
 </nav>
 <main id="top">
   <section class="band hero">
-    <svg id="blocks" aria-hidden="true"></svg>
-    <p class="q q1">« Il faut imaginer Sisyphe heureux. »<br>— Albert Camus, 1942</p>
-    <p class="q q2">The struggle itself toward the heights is enough to fill a heart.</p>
+    <img class="grow mosh" src="moss_cut.webp" alt="" width="1760" height="960">
+    <svg class="dx" data-dx="hero" aria-hidden="true"></svg>
+    <p class="q q1 hl"><span>What falls<br>grows back<br>different.</span></p>
     <div>
       <span class="brand">SISYPHUS CAVITY</span>
       <h1 class="head">
-        <span class="l">One must</span><span class="l">imagine</span><span class="l f">Sisyphus</span><span class="l">happy</span>
-        <span class="ov" aria-hidden="true"><span class="l">One must</span><span class="l on">imagine</span><span class="l">Sisyphus</span><span class="l on">happy</span></span>
+        <span class="l">Every</span><span class="l">stone</span><span class="l">has a</span><span class="l f">cavity</span>
+        <span class="ov" aria-hidden="true"><span class="l">Every</span><span class="l on">stone</span><span class="l on">has a</span><span class="l">cavity</span></span>
       </h1>
-      <p class="tag">Audio-visual experiments. Push the stone uphill, watch it roll back down; every fall is a new show.<span class="m">AUDIO-VISUAL EXPERIMENTS · TAIPEI</span></p>
+      <div class="tag"><p class="hl"><span>Audio-visual experiments, Taipei. Push the stone uphill, watch it roll back down; every fall is a new show.</span></p></div>
       <div class="cta">
         <button class="btn hot" id="enter" type="button" aria-pressed="false" aria-label="Push the stone: play music">▶ PUSH THE STONE</button>
         <a class="btn" href="#index">VIEW INDEX</a>
       </div>
     </div>
-    <aside class="hud" aria-live="polite">
+    <div class="hudg"><img class="grow" src="grow_mushrooms.webp" alt="" width="360" height="268"><aside class="hud" aria-live="polite">
       <div class="row"><span><i class="dot" id="dot"></i>SIGNAL</span><span class="v" id="hState">STANDBY</span></div>
       <div class="row"><span>NOW</span><span class="v" id="hShow">SHOW_001</span></div>
       <div class="row"><span>SCENE</span><span class="v" id="hScene">BLOB</span></div>
@@ -332,12 +316,15 @@ footer{background:var(--ink);padding:28px max(5vw,16px);display:flex;flex-wrap:w
       <div class="row"><span>K3 WARP</span><span class="v" id="h2">—</span></div><div class="meter"><i id="m2"></i></div>
       <div class="row"><span>K4 COLOR</span><span class="v" id="h3">—</span></div><div class="meter r"><i id="m3"></i></div>
       <div class="row"><span>MIDI</span><span class="v" id="hMidi">—</span></div>
-    </aside>
+    </aside></div>
   </section>
 
   <section class="band panel dark" id="work">
+    <svg class="dx" data-dx="work" aria-hidden="true"></svg>
     <div class="wrap">
-      <h2><span>SHOW_001</span><small>Hyperminor Groove (excerpt 0:28–1:28). An audio-reactive performance piece: every frame is generated from the track itself. Kicks throw thermal sparks off the tooth, onsets scatter pixel shards, embers keep rising; strobes switch between paper flash, invert, RGB split, scanline, slice and blackout, and the noise moves from TV static to scanline tear, chroma blocks and datamosh smear. The tooth is pushed uphill and falls at every break. <b>Contains strobe and flashing light.</b></small></h2>
+      <h2><span>SHOW_001</span></h2>
+      <p class="hl"><span>Hyperminor Groove. Every frame is generated from the track itself. Contains strobe and flashing light.</span></p>
+      <p class="txt">An audio-reactive performance piece (excerpt 0:28–1:28). Kicks throw thermal sparks off the tooth, onsets scatter pixel shards, embers keep rising; strobes switch between paper flash, invert, RGB split, scanline, slice and blackout, and the noise moves from TV static to scanline tear, chroma blocks and datamosh smear. The tooth is pushed uphill and falls at every break.</p>
       <div class="perf">
         <div class="vid"><span class="lab">● REC / SHOW_001</span>
           <video id="pv" controls playsinline preload="metadata" poster="show001_poster.jpg" aria-label="SHOW_001 Hyperminor Groove, audio-reactive performance video, 1 minute, contains strobe">
@@ -357,7 +344,7 @@ footer{background:var(--ink);padding:28px max(5vw,16px);display:flex;flex-wrap:w
             <li><button type="button" data-t="12.2"><time>00:12</time>S2 RIOT_FLARE · sparks</button></li>
             <li><button type="button" data-t="26"><time>00:26</time>S2 RIOT / ACID · peak</button></li>
             <li><button type="button" data-t="40.3"><time>00:40</time>S3 CAVITY_GRID · ash rain</button></li>
-            <li><button type="button" data-t="56.5"><time>00:56</time>ASH · imagine him happy</button></li>
+            <li><button type="button" data-t="56.5"><time>00:56</time>ASH · every stone has a cavity</button></li>
           </ul>
         </div>
       </div>
@@ -365,8 +352,10 @@ footer{background:var(--ink);padding:28px max(5vw,16px);display:flex;flex-wrap:w
   </section>
 
   <section class="band panel" id="index">
+    <svg class="dx" data-dx="index" aria-hidden="true"></svg>
     <div class="wrap">
-      <h2><span>Index</span><small>The work is the performance. Pick a piece and its scene plays right here, behind the list.</small></h2>
+      <h2><span>Index</span></h2>
+      <p class="hl"><span>The work is the performance. Pick a piece and its scene plays right here, behind the list.</span></p>
       <ul class="shows" id="shows"></ul>
       <p class="note">Sample listings: titles, dates and venues to be announced. SHOW_001 Hyperminor Groove is on view above.</p>
     </div>
@@ -374,8 +363,11 @@ footer{background:var(--ink);padding:28px max(5vw,16px);display:flex;flex-wrap:w
 
   <section class="band panel dark" id="live">
     <canvas id="lfx" aria-hidden="true"></canvas>
+    <svg class="dx" data-dx="live" aria-hidden="true"></svg>
     <div class="wrap">
-      <h2><span>Live</span><small>Live console. Play it with the mouse, the keyboard (A–K to hit, 1–5 to switch pieces) or a MIDI controller. The mapping is shared with the TouchDesigner system, so one controller drives both at once.</small></h2>
+      <h2><span>Live</span></h2>
+      <p class="hl"><span>Play it with the mouse, the keyboard or a MIDI controller.</span></p>
+      <p class="txt">On the keyboard, A–K hit and 1–5 switch pieces. The mapping is shared with the TouchDesigner system, so one controller drives both at once.</p>
       <div class="console">
         <div>
           <div id="sliders" class="faders"></div>
@@ -400,9 +392,11 @@ footer{background:var(--ink);padding:28px max(5vw,16px);display:flex;flex-wrap:w
   </section>
 
   <section class="band panel" id="object">
+    <svg class="dx" data-dx="object" aria-hidden="true"></svg>
     <div class="wrap" id="og">
       <div class="ohead">
-        <h2><span>Object</span><small>RELIC 001: a CD case you play by hand. The earphones wake the screen, and turning the disc makes the tooth fall, again and again.</small></h2>
+        <div><h2><span>Object</span></h2>
+        <p class="hl"><span>RELIC 001: a CD case you play by hand. The earphones wake the screen, and turning the disc makes the tooth fall, again and again.</span></p></div>
         <div class="otabs" id="otabs" role="tablist" aria-label="Object views">
           <button class="btn" id="otabTry" type="button" role="tab" aria-selected="true" aria-controls="opTry">TRY IT</button>
           <button class="btn" id="otabBuild" type="button" role="tab" aria-selected="false" aria-controls="opBuild" tabindex="-1">BUILD IT</button>
@@ -446,16 +440,17 @@ footer{background:var(--ink);padding:28px max(5vw,16px);display:flex;flex-wrap:w
   </section>
 
   <section class="band panel" id="about">
+    <svg class="dx" data-dx="about" aria-hidden="true"></svg>
     <div class="wrap">
       <h2><span>About</span></h2>
       <div class="bio">
         <div>
-          <p class="lead">Sisyphus Cavity is a Taiwan-based interdisciplinary artist studio working across <em>experimental sound, moving image and interactive media.</em></p>
+          <p class="hl xl" style="margin-bottom:28px"><span>Sisyphus Cavity is a Taiwan-based interdisciplinary artist studio working across experimental sound, moving image and interactive media.</span></p>
           <p>With a background in fine art and visual design, our practice draws from semiotics, existential philosophy and contemporary underground culture. We investigate the relationship between repetition, bodily experience and the construction of meaning.</p>
           <p>Through audiovisual performances, installations and participatory experiences, we explore how sensory perception and human agency can be reconfigured within technological environments.</p>
           <p>Our current practice focuses on real-time audiovisual systems, experimental electronic music, and the intersection of physical and digital experiences.</p>
         </div>
-        <aside class="facts">
+        <aside class="facts"><img class="grow" src="grow_flowers.webp" alt="" loading="lazy" width="360" height="365">
           <dl>
             <dt>BASED IN</dt><dd>Taiwan</dd>
             <dt>FIELDS</dt><dd>Experimental sound, moving image, interactive media</dd>
@@ -470,27 +465,50 @@ footer{background:var(--ink);padding:28px max(5vw,16px);display:flex;flex-wrap:w
     </div>
   </section>
 
-  <section class="band panel" id="manifesto">
-    <div class="wrap mani">
-      <div>
-        <h2><span>Manifesto</span></h2>
-        <p class="big">One must imagine Sisyphus <em>happy</em>. Every show pushes the stone uphill, then watches it roll back down.</p>
-        <p class="fr">One must imagine Sisyphus happy.<br>Il faut imaginer Sisyphe heureux. — Albert Camus</p>
-      </div>
-      <ol>
-        <li>Repetition is not failure.<span>The same stone, a new version every time it goes up the hill.</span></li>
-        <li>A cavity is what time leaves behind.<span>Decay, specks and heat maps are all material for the image.</span></li>
-        <li>No pre-recorded video.<span>Every image is generated live in TouchDesigner and driven by MIDI.</span></li>
-        <li>Every fall is counted.<span>Numbers only go up; a cancelled show keeps its empty number.</span></li>
-        <li>Happiness is a choice.<span>In the absurd, keep pushing.</span></li>
-      </ol>
+  <!-- manifesto: six typographic spreads. Each statement is a heading with plain text for screen readers; the drawn letters are decoration -->
+  <section class="panel" id="manifesto" aria-label="Manifesto">
+    <div class="mf mf0 pap">
+      <svg class="dx" data-dx="m0" aria-hidden="true"></svg>
+      <img class="grow moss" src="moss_cut.webp" alt="" loading="lazy" width="1760" height="960">
+      <h2>Manifesto</h2>
+      <img class="grow mtooth" src="tooth_moss.webp" alt="A decayed molar overgrown with moss, mushrooms and flowers" loading="lazy" width="900" height="1245">
+      <p class="stack" role="img" aria-label="Every show pushes the stone uphill, then watches it roll back down."><b class="sx y">Every show</b><b class="sx y">pushes</b><b class="sx y">the stone</b><b class="sx y">uphill,</b><b class="sx y">then</b><b class="sx y">watches it</b><b class="sx y">roll back</b><b class="sx y">down.</b></p>
+    </div>
+    <div class="mf mf1 pap">
+      <svg class="dx" data-dx="m1" aria-hidden="true"></svg>
+      <h3 aria-label="Repetition is not failure."><span class="stack" aria-hidden="true"><b class="sx">Repetition</b><b class="sx">Repetition</b><b class="sx">Repetition</b><b class="sx">Repetition</b><b class="sx">Repetition</b><b class="sx">Repetition</b><b class="sx y">is</b><b class="sx y">not</b><b class="sx y">failure.</b></span></h3>
+      <p class="hl sub"><span>The same stone, a new version every time it goes up the hill.</span></p>
+    </div>
+    <div class="mf mf2">
+      <svg class="dx" data-dx="m2" aria-hidden="true"></svg>
+      <h3 aria-label="A cavity is what time leaves behind."><span class="hl xl" style="display:block" aria-hidden="true"><span>A</span></span><span class="bite" aria-hidden="true"><i>Cavity</i></span><span class="hl xl r" style="display:block" aria-hidden="true"><span>is what time<br>leaves behind.</span></span></h3>
+      <p class="hl sub"><span>Decay, specks and heat maps<br>are all material for the image.</span></p>
+    </div>
+    <div class="mf mf3">
+      <svg class="dx" data-dx="m3" aria-hidden="true"></svg>
+      <h3 aria-label="No pre-recorded video."><span class="no" aria-hidden="true">No</span><span class="cut" aria-hidden="true"><u>pre-recorded</u><u>pre-recorded</u><u>pre-recorded</u></span><span class="vd" aria-hidden="true">video.</span></h3>
+      <p class="hl sub"><span>Every image is generated live in TouchDesigner and driven by MIDI.</span></p>
+      <div class="now" aria-hidden="true">RUNNING BEHIND THIS TEXT<br>SCENE <b id="mSc">BLOB</b><br>YOUR TIME <b id="mClk">00:00:00</b></div>
+    </div>
+    <div class="mf mf4">
+      <svg class="dx" data-dx="m4" aria-hidden="true"></svg>
+      <h3 aria-label="Every fall is counted."><span class="st" aria-hidden="true"><b class="sx" style="--k:0">Every</b><b class="sx" style="--k:1">fall</b><b class="sx" style="--k:2">is</b><b class="sx" style="--k:3">counted.</b></span></h3>
+      <span class="num" id="mNum" aria-hidden="true">001</span>
+      <p class="hl sub"><span>Numbers only go up; a cancelled show keeps its empty number.</span></p>
+    </div>
+    <div class="mf mf5 pap" data-p>
+      <svg class="dx" data-dx="m5" aria-hidden="true"></svg>
+      <h3 aria-label="Keep pushing."><span class="hill" aria-hidden="true"><b style="--k:0"><s>K</s></b><b style="--k:1"><s>E</s></b><b style="--k:2"><s>E</s></b><b style="--k:3"><s>P</s></b><b style="--k:4" class=sp><s>&nbsp;</s></b><b style="--k:5"><s>P</s></b><b style="--k:6"><s>U</s></b><b style="--k:7"><s>S</s></b><b style="--k:8"><s>H</s></b><b style="--k:9"><s>I</s></b><b style="--k:10"><s>N</s></b><b style="--k:11"><s>G</s></b><b style="--k:12"><s>.</s></b><img src="tooth_moss.webp" alt="" loading="lazy" width="900" height="1245"></span></h3>
+      <p class="hl sub"><span>The way down is part of the set.</span></p>
     </div>
   </section>
 
   <section class="band panel" id="contact">
+    <svg class="dx" data-dx="contact" aria-hidden="true"></svg>
     <div class="wrap" id="ct">
       <div class="cthead">
-      <h2><span>Contact</span><small>Bookings, VJ collaborations, festivals and installation commissions. Write to <a href="mailto:sisyphuscavity@gmail.com">sisyphuscavity@gmail.com</a>, or fill in the form and it opens a ready-made email.</small></h2>
+      <h2><span>Contact</span></h2>
+      <p class="hl"><span>Bookings, VJ collaborations, festivals and installation commissions. Write to us, or fill in the form and it opens a ready-made email.</span></p>
       <p style="margin:20px 0 0"><a class="btn hot mail" href="mailto:sisyphuscavity@gmail.com">✉ sisyphuscavity@gmail.com</a></p>
       </div>
       <div id="phone" role="img" aria-label="A mint green clamshell phone. It keeps turning slowly and flips open when you pick a field in the form.">
@@ -510,7 +528,7 @@ footer{background:var(--ink);padding:28px max(5vw,16px);display:flex;flex-wrap:w
     </div>
   </section>
 </main>
-<footer><span>Sisyphus Cavity © 2026 · Taiwan · <a href="mailto:sisyphuscavity@gmail.com">sisyphuscavity@gmail.com</a></span><span>One must imagine Sisyphus happy.</span></footer>
+<footer><span>Sisyphus Cavity © 2026 · Taiwan · <a href="mailto:sisyphuscavity@gmail.com">sisyphuscavity@gmail.com</a></span><span>Every stone has a cavity.</span></footer>
 
 <script src="three.min.js"></script>
 <script src="GLTFLoader.js"></script>
@@ -540,17 +558,6 @@ function blockCells(cols,rows,clusters,len){
     for(let i=0;i<len;i++){cells.set(x+','+y,1);const d=Math.floor(rnd()*4);x+=d===0?1:d===1?-1:0;y+=d===2?1:d===3?-1:0;x=Math.max(0,Math.min(cols-1,x));y=Math.max(0,Math.min(rows-1,y))}}
   return [...cells.keys()].map(k=>k.split(',').map(Number));
 }
-const blocksSvg=$('blocks');
-function drawBlocks(){
-  const W=blocksSvg.clientWidth,H=blocksSvg.clientHeight;if(!W)return;
-  seed=17;const cs=Math.max(26,Math.round(W/34));const cols=Math.ceil(W/cs),rows=Math.ceil(H/cs);
-  const cells=blockCells(cols,rows,W<600?4:7,W<600?14:22);
-  let s=cells.map(([x,y])=>`<rect x="${x*cs}" y="${y*cs}" width="${cs}" height="${cs}" fill="#5CF2D6" fill-opacity=".82" stroke="#2fcfb4"/>`).join('');
-  for(let i=0;i<6;i++){const x=Math.floor(rnd()*cols)*cs,y=Math.floor(rnd()*rows)*cs;s+=`<rect x="${x}" y="${y}" width="${cs*(rnd()<.5?1:.6)}" height="${cs*(2+Math.floor(rnd()*3))}" fill="#0A0A0A"/>`}
-  for(let i=0;i<26;i++){const cx=W*(.55+rnd()*.42),cy=H*(.05+rnd()*.5),r=cs*(.18+rnd()*.2);s+=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="${rnd()<.4?'#2F6FDC':'none'}" fill-opacity=".7" stroke="#E5402B" stroke-width="3" stroke-opacity=".75"/>`}
-  blocksSvg.innerHTML=s;
-}
-const roBlocks=new ResizeObserver(drawBlocks);roBlocks.observe(blocksSvg);
 
 /* ---- intro ---- */
 const intro=$('intro');let introDone=false;
@@ -560,8 +567,8 @@ function runIntro(){
   if(RM||seen){intro.remove();introDone=true;return}
   const W=innerWidth,H=innerHeight,cs=Math.max(28,Math.round(W/22));seed=5;
   const cells=blockCells(Math.ceil(W/cs),Math.ceil(H/cs),8,26);
-  intro.insertAdjacentHTML('afterbegin',cells.map(([x,y],i)=>{const r=rnd();const cl=r<.06?'px k':r<.12?'px r':'px';return `<i class="${cl}" style="left:${x*cs}px;top:${y*cs}px;width:${cs}px;height:${cs}px;animation-delay:${(i*9+rnd()*300)|0}ms"></i>`}).join(''));
-  const lines=['One must','imagine','Sisyphus','happy'];const box=$('itxt');let li=0,ci=0;
+  intro.insertAdjacentHTML('afterbegin',cells.map(([x,y],i)=>{const r=rnd();const cl=r<.10?'px k':r<.18?'px a':'px';return `<i class="${cl}" style="left:${x*cs}px;top:${y*cs}px;width:${cs}px;height:${cs}px;animation-delay:${(i*9+rnd()*300)|0}ms"></i>`}).join(''));
+  const lines=['Every','stone','has a','cavity'];const box=$('itxt');let li=0,ci=0;
   box.innerHTML=lines.map(()=>'<span></span>').join('');const spans=box.querySelectorAll('span');
   const cur='<i class="c"></i>';
   const tick=()=>{if(introDone)return;if(li>=lines.length){spans[3].innerHTML=lines[3]+cur;return}
@@ -1000,5 +1007,6 @@ v.addEventListener('play',()=>{if(st.audio)setSound(false)});})();
 </script>
 <script src="object.js"></script>
 <script src="phone.js"></script>
+<script src="poster.js"></script>
 </body>
 </html>

@@ -1,6 +1,6 @@
 # Sisyphus cavity
 
-One must imagine Sisyphus happy.
+Every stone has a cavity.
 
 Audio-visual experiments website: WebGL thermal-contour field, generative Web Audio, a 3D decayed tooth that falls as you scroll, and a live console for keyboard and Web MIDI controllers.
 
