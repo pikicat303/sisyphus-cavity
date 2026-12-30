@@ -2,14 +2,14 @@
    Everything is seeded, so the same screen width always gives the same picture. */
 (()=>{
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches,$$=(s,r=document)=>[...r.querySelectorAll(s)];
-const INK='#0A0A0A',YEL='#FFE600',PAP='#FAFAF7',AQ='#5CF2D6';
+const INK='#0A0A0A',PAP='#FAFAF7';
 let sd=1;const rnd=()=>(sd=sd*16807%2147483647)/2147483647,ri=n=>Math.floor(rnd()*n);
 const box=(x,y,w,h,f)=>`<path fill="${f}" d="M${x} ${y}h${w}v${h}h${-w}z"/>`;
 /* clusters and single pixels, all on one grid */
-function px(cx,cy,sx,sy,n,c,f=YEL){const S=new Set();let d='';
+function px(cx,cy,sx,sy,n,c,k2='p'){const S=new Set();let d='';
   for(let k=0;k<n;k++){let x=Math.round((cx+(rnd()+rnd()-1)*sx)/c),y=Math.round((cy+(rnd()+rnd()-1)*sy)/c);
     for(let i=rnd()<.45?2+ri(9):1;i--;){S.add(x+','+y);rnd()<.55?x+=rnd()<.5?1:-1:y+=rnd()<.5?1:-1}}
-  S.forEach(p=>{const[x,y]=p.split(',');d+=`M${x*c} ${y*c}h${c+.4}v${c+.4}h${-c-.4}z`});return `<path fill="${f}" d="${d}"/>`}
+  S.forEach(p=>{const[x,y]=p.split(',');d+=`M${x*c} ${y*c}h${c+.4}v${c+.4}h${-c-.4}z`});return `<path class="${k2}" d="${d}"/>`}
 /* black mass with a stepped edge, hanging from y (dir 1) or standing on it (dir -1) */
 function steps(x,y,w,h,c,dir=1,f=INK){let d='',k=1+ri(3);const n=Math.round(w/c),m=Math.max(1,Math.round(h/c));
   for(let i=0;i<n;i++){if(rnd()<.36)k=Math.max(0,Math.min(m,k+(ri(5)-2)));if(k)d+=`M${x+i*c} ${y}h${c+.4}v${dir*k*c}h${-c-.4}z`}return `<path fill="${f}" d="${d}"/>`}
@@ -25,7 +25,7 @@ const code=(x,y,t,f=INK)=>`<text transform="translate(${x} ${y}) rotate(90)" fil
 /* one drawing per place; W,H = size, c = pixel size, m = phone */
 const ART={
   hero:(W,H,c,m)=>steps(W*(m?.30:.50),0,W*.2,c*6,c)+rings(W-(m?3:6)*c*3,m?W*.30:W*.2,m?3:6,m?4:6,c*3)+
-    px(W*.06,H*.20,W*.16,H*.16,m?6:12,c)+px(W*.66,H*.52,W*.16,H*.26,m?9:22,c)+px(W*.5,H*.95,W*.5,H*.1,m?8:20,c)+px(W*.62,H*.6,W*.12,H*.2,m?2:6,c,AQ)+
+    px(W*.06,H*.20,W*.16,H*.16,m?6:12,c)+px(W*.66,H*.52,W*.16,H*.26,m?9:22,c)+px(W*.5,H*.95,W*.5,H*.1,m?8:20,c)+px(W*.62,H*.6,W*.12,H*.2,m?2:6,c,'p2')+
     (m?'':cross(W*.575,H*.16,38)+chk(W-4*c,H-3*c,c)),
   work:(W,H,c,m)=>px(W*.93,H*.10,W*.12,H*.16,m?5:16,c)+px(W*.02,H*.9,W*.08,H*.2,m?3:12,c)+(m?'':rings(W-c*5,H*.45,2,6,c*3,PAP)+cross(W*.62,H*.12,30,PAP)),
   index:(W,H,c,m)=>steps(0,0,W*.3,c*3,c)+steps(W*.82,0,W*.18+c,c*4,c)+px(W*.96,H*.12,W*.06,H*.14,m?3:10,c),
@@ -48,7 +48,7 @@ function links(el,host){const a=LINK[el.dataset.dx];if(!a||(el.dataset.dx==='abo
   let s='';q.forEach((p,i)=>{s+=`<path d="M${p.x} ${p.y}h${p.z}v${p.z}h${-p.z}z"/>`;const n=q[i+1];if(!n)return;
     /* join the two nearest corners */
     let best=1e9,l='';for(const u of[[0,0],[1,0],[0,1],[1,1]])for(const v of[[0,0],[1,0],[0,1],[1,1]]){const x=p.x+u[0]*p.z,y=p.y+u[1]*p.z,X=n.x+v[0]*n.z,Y=n.y+v[1]*n.z,d=Math.hypot(X-x,Y-y);if(d<best){best=d;l=`<path d="M${x} ${y}L${X} ${Y}"/>`}}s+=l});
-  return `<g fill="none" stroke="${YEL}" stroke-width="3">${s}</g>`}
+  return `<g fill="none" stroke-width="3">${s}</g>`}
 const arts=$$('svg[data-dx]').map((el,i)=>{const host=el.parentElement,ln=LINK[el.dataset.dx]?host.appendChild(Object.assign(document.createElementNS('http://www.w3.org/2000/svg','svg'))):null;
   if(ln){ln.setAttribute('class','ln');ln.setAttribute('aria-hidden','true')}
   let key='';const draw=()=>{const W=host.clientWidth,H=host.clientHeight;if(!W||!H)return;const m=W<700,c=m?12:18;if(key!==W+'x'+H){key=W+'x'+H;sd=101+i*977;for(let k=0;k<5;k++)rnd();el.innerHTML=ART[el.dataset.dx](W,H,c,m)}if(ln)ln.innerHTML=links(el,host)};
@@ -60,6 +60,10 @@ const nr=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.targ
 ['manifesto','contact','object'].forEach(i=>nr.observe(document.getElementById(i)));
 
 new IntersectionObserver(es=>document.body.classList.toggle('athome',es[es.length-1].isIntersecting),{rootMargin:'-45% 0px 0px 0px'}).observe(document.querySelector('.hero'));
+
+/* the bar at the top takes the lead colour of the section under it */
+const lead=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)document.body.dataset.lead=e.target.dataset.lead}),{rootMargin:'-30% 0px -69% 0px'});
+$$('main [data-lead]').forEach(e=>lead.observe(e));
 
 /* bars print themselves once, when they first come into view */
 if(!RM){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.remove('wait');e.target.classList.add('go');io.unobserve(e.target)}}),{rootMargin:'0px 0px -12% 0px'});
