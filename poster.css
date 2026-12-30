@@ -3,10 +3,10 @@
 :root{--paper:#FAFAF7;--glow:#7CFF3A;--moss:#5C7A12;--rust:#8E4A34;
 --crumple:url(paper.webp) 0 0/420px 420px}
 /* lead colours: sections take turns, green (g) then yellow (y). Everything highlighted in a section uses --lead;
-   --line is the edge of its pixels, --alt the other colour for a few stray pixels. body follows the section in view (nav, falls label). */
-[data-lead=g]{--lead:#78F4D7;--line:#2ECFB4;--alt:#FFE600;--aqua:#78F4D7;--lime:#78F4D7}
-[data-lead=y]{--lead:#FFE600;--line:#FFE600;--alt:#78F4D7;--aqua:#FFE600;--lime:#FFE600}
-.dx .p{fill:var(--lead);stroke:var(--line)}.dx .p2{fill:var(--alt)}.ln g{stroke:var(--lead)}
+   --alt is the other colour for a few stray pixels. body follows the section in view (nav, falls label). */
+[data-lead=g]{--lead:#78F4D7;--alt:#FFE600;--aqua:#78F4D7;--lime:#78F4D7}
+[data-lead=y]{--lead:#FFE600;--alt:#78F4D7;--aqua:#FFE600;--lime:#FFE600}
+.dx .p{fill:var(--lead);shape-rendering:crispEdges}.dx .p2{fill:var(--alt)}.ln g{stroke:var(--lead)}
 nav .logo i,#fall{transition:background-color .3s}
 section.band,section.panel{position:relative}
 .panel>.wrap,.panel>.band{position:relative;z-index:1}
@@ -67,7 +67,7 @@ body[data-scene] .q1{background:none!important;padding:0!important}
 .hudg{position:relative;width:min(290px,100%)}
 .hudg>.grow{width:150px;right:8px;bottom:calc(100% - 13px);z-index:1}
 .ctag{position:relative;width:fit-content}
-#intro .px{background:var(--lead);outline:1px solid var(--line)}#intro .px.a{background:var(--alt);outline:0}
+#intro .px{background:var(--lead)}#intro .px.a{background:var(--alt)}
 .meter i{background:var(--aqua)}
 
 .hero .mosh{right:0;top:0;width:44vw;transform:scaleX(-1);z-index:0}
