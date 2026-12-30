@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sisyphus cavity</title>
-<meta name="claude:search" content="An interactive audio-visual website for an experimental VJ and new-media brand called Sisyphus cavity. It opens with an animated title, Every stone has a cavity, over a thermal-contour WebGL field, and a 3D decayed tooth, modelled from a photo, spins 360 degrees and keeps tumbling down as you scroll; touching it with the cursor knocks it to the screen edge. Overgrown poster style: black mono type on yellow bars, pixel blocks, broken rings, moss, mushrooms and peeling aqua paint, with a show index, a live console with hardware-style faders over a live thermal field, material and colour pads, keyboard and MIDI, a typographic manifesto and a booking form.">
+<meta name="claude:search" content="An interactive audio-visual website for an experimental VJ and new-media brand called Sisyphus cavity. It opens with an animated title, One must imagine Sisyphus happy, over a thermal-contour WebGL field, and a 3D decayed tooth, modelled from a photo, spins 360 degrees and keeps tumbling down as you scroll; touching it with the cursor knocks it to the screen edge. Overgrown poster style: black mono type on mint-green or yellow bars (the lead colour alternates from section to section), pixel blocks, broken rings, moss, mushrooms and peeling aqua paint, with a show index, a live console with hardware-style faders over a live thermal field, material and colour pads, keyboard and MIDI, a typographic manifesto and a booking form.">
 <link rel="stylesheet" href="https://use.typekit.net/rvp8iql.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700;800&family=Noto+Sans:wght@400;900&display=swap" rel="stylesheet">
 <style>
 /* VOICE occasion: an exhibition poster for an audio-visual act, playful and uneasy
-   IDEA a crumpled collage poster about Sisyphus: thermal blobs, yellow bars, pixel blocks, moss and peeling paint (poster.css, poster.js); the tooth is the boulder that keeps falling
+   IDEA a crumpled collage poster about Sisyphus: thermal blobs, green or yellow bars, pixel blocks, moss and peeling paint (poster.css, poster.js); the tooth is the boulder that keeps falling
    PICTURE full-bleed WebGL thermal-contour field + aqua pixel-block layer + a falling decayed tooth driven by scroll
    COLOUR crumpled PAPER #F4F4F1, INK #0A0A0A, MINT #DCF7D6, AQUA #5CF2D6, LIME #7CFF3A, thermal BLUE #2F6FDC PINK #F3A3D6 RED #E5402B ORANGE #F28A3C
    TYPE Slight Chance Mono (installed locally by the owner) with JetBrains Mono fallback; Noto Sans for body copy
@@ -246,7 +246,7 @@ footer{background:var(--ink);padding:28px max(5vw,16px);display:flex;flex-wrap:w
 /* intro */
 #intro{position:fixed;inset:0;z-index:20;background:var(--paper) var(--crumple);display:grid;place-items:center;overflow:hidden;transition:clip-path .8s cubic-bezier(.7,0,.2,1)}
 #intro.out{clip-path:inset(0 0 100% 0)}
-#intro .px{position:absolute;background:var(--aqua);outline:1px solid #2fcfb4;transform:scale(0);animation:pop .25s steps(3) forwards}
+#intro .px{position:absolute;background:var(--aqua);transform:scale(0);animation:pop .25s steps(3) forwards}
 #intro .px.k{background:var(--ink);outline:0}
 #intro .px.r{background:transparent;border:3px solid var(--red);border-radius:50%;outline:0}
 @keyframes pop{to{transform:scale(1)}}
@@ -264,7 +264,7 @@ footer{background:var(--ink);padding:28px max(5vw,16px);display:flex;flex-wrap:w
 </style>
 <link rel="stylesheet" href="poster.css">
 </head>
-<body>
+<body data-lead="g">
 <div id="intro" role="dialog" aria-label="Intro animation">
   <div id="itxt" aria-live="polite"></div>
   <img id="itooth" src="tooth.webp" alt="">
@@ -287,15 +287,15 @@ footer{background:var(--ink);padding:28px max(5vw,16px);display:flex;flex-wrap:w
   <button class="btn" id="snd" type="button" aria-pressed="false">SOUND OFF</button>
 </nav>
 <main id="top">
-  <section class="band hero">
+  <section class="band hero" data-lead="g">
     <img class="grow mosh" src="moss_cut.webp" alt="" width="1760" height="960">
     <svg class="dx" data-dx="hero" aria-hidden="true"></svg>
     <p class="q q1 hl"><span>What falls<br>grows back<br>different.</span></p>
     <div>
       <span class="brand">SISYPHUS CAVITY</span>
       <h1 class="head">
-        <span class="l">Every</span><span class="l">stone</span><span class="l">has a</span><span class="l f">cavity</span>
-        <span class="ov" aria-hidden="true"><span class="l">Every</span><span class="l on">stone</span><span class="l on">has a</span><span class="l">cavity</span></span>
+        <span class="l">One must</span><span class="l">imagine</span><span class="l f">Sisyphus</span><span class="l">happy</span>
+        <span class="ov" aria-hidden="true"><span class="l">One must</span><span class="l on">imagine</span><span class="l">Sisyphus</span><span class="l on">happy</span></span>
       </h1>
       <div class="tag"><p class="hl"><span>Audio-visual experiments, Taipei. Push the stone uphill, watch it roll back down; every fall is a new show.</span></p></div>
       <div class="cta">
@@ -319,7 +319,7 @@ footer{background:var(--ink);padding:28px max(5vw,16px);display:flex;flex-wrap:w
     </aside></div>
   </section>
 
-  <section class="band panel dark" id="work">
+  <section class="band panel dark" id="work" data-lead="y">
     <svg class="dx" data-dx="work" aria-hidden="true"></svg>
     <div class="wrap">
       <h2><span>SHOW_001</span></h2>
@@ -351,7 +351,7 @@ footer{background:var(--ink);padding:28px max(5vw,16px);display:flex;flex-wrap:w
     </div>
   </section>
 
-  <section class="band panel" id="index">
+  <section class="band panel" id="index" data-lead="g">
     <svg class="dx" data-dx="index" aria-hidden="true"></svg>
     <div class="wrap">
       <h2><span>Index</span></h2>
@@ -361,7 +361,7 @@ footer{background:var(--ink);padding:28px max(5vw,16px);display:flex;flex-wrap:w
     </div>
   </section>
 
-  <section class="band panel dark" id="live">
+  <section class="band panel dark" id="live" data-lead="y">
     <canvas id="lfx" aria-hidden="true"></canvas>
     <svg class="dx" data-dx="live" aria-hidden="true"></svg>
     <div class="wrap">
@@ -391,7 +391,7 @@ footer{background:var(--ink);padding:28px max(5vw,16px);display:flex;flex-wrap:w
     </div>
   </section>
 
-  <section class="band panel" id="object">
+  <section class="band panel" id="object" data-lead="g">
     <svg class="dx" data-dx="object" aria-hidden="true"></svg>
     <div class="wrap" id="og">
       <div class="ohead">
@@ -439,7 +439,7 @@ footer{background:var(--ink);padding:28px max(5vw,16px);display:flex;flex-wrap:w
     </div>
   </section>
 
-  <section class="band panel" id="about">
+  <section class="band panel" id="about" data-lead="y">
     <svg class="dx" data-dx="about" aria-hidden="true"></svg>
     <div class="wrap">
       <h2><span>About</span></h2>
@@ -466,7 +466,7 @@ footer{background:var(--ink);padding:28px max(5vw,16px);display:flex;flex-wrap:w
   </section>
 
   <!-- manifesto: six typographic spreads. Each statement is a heading with plain text for screen readers; the drawn letters are decoration -->
-  <section class="panel" id="manifesto" aria-label="Manifesto">
+  <section class="panel" id="manifesto" data-lead="g" aria-label="Manifesto">
     <div class="mf mf0 pap">
       <svg class="dx" data-dx="m0" aria-hidden="true"></svg>
       <img class="grow moss" src="moss_cut.webp" alt="" loading="lazy" width="1760" height="960">
@@ -503,7 +503,7 @@ footer{background:var(--ink);padding:28px max(5vw,16px);display:flex;flex-wrap:w
     </div>
   </section>
 
-  <section class="band panel" id="contact">
+  <section class="band panel" id="contact" data-lead="y">
     <svg class="dx" data-dx="contact" aria-hidden="true"></svg>
     <div class="wrap" id="ct">
       <div class="cthead">
@@ -512,7 +512,7 @@ footer{background:var(--ink);padding:28px max(5vw,16px);display:flex;flex-wrap:w
       <p style="margin:20px 0 0"><a class="btn hot mail" href="mailto:sisyphuscavity@gmail.com">✉ sisyphuscavity@gmail.com</a></p>
       </div>
       <div id="phone" role="img" aria-label="A mint green clamshell phone. It keeps turning slowly and flips open when you pick a field in the form.">
-        <svg viewBox="0 0 320 480" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><g fill="#5CF2D6" fill-opacity=".82" stroke="#2fcfb4"><path d="M40 40h40v40h-40z"/><path d="M80 40h40v40h-40z"/><path d="M80 80h40v40h-40z"/><path d="M120 80h40v40h-40z"/><path d="M0 120h40v40h-40z"/><path d="M40 120h40v40h-40z"/><path d="M40 160h40v40h-40z"/><path d="M240 120h40v40h-40z"/><path d="M280 120h40v40h-40z"/><path d="M280 160h40v40h-40z"/><path d="M240 160h40v40h-40z"/><path d="M240 200h40v40h-40z"/><path d="M0 320h40v40h-40z"/><path d="M40 320h40v40h-40z"/><path d="M40 360h40v40h-40z"/><path d="M80 360h40v40h-40z"/><path d="M80 400h40v40h-40z"/><path d="M120 400h40v40h-40z"/><path d="M240 360h40v40h-40z"/><path d="M240 400h40v40h-40z"/><path d="M280 400h40v40h-40z"/><path d="M200 400h40v40h-40z"/><path d="M200 440h40v40h-40z"/></g><path d="M40 200h40v80h-40zM240 80h24v80h-24zM200 440h80v24h-80z" fill="#0A0A0A"/></svg>
+        <svg viewBox="0 0 320 480" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><g fill="#78F4D7" shape-rendering="crispEdges"><path d="M40 40h40v40h-40z"/><path d="M80 40h40v40h-40z"/><path d="M80 80h40v40h-40z"/><path d="M120 80h40v40h-40z"/><path d="M0 120h40v40h-40z"/><path d="M40 120h40v40h-40z"/><path d="M40 160h40v40h-40z"/><path d="M240 120h40v40h-40z"/><path d="M280 120h40v40h-40z"/><path d="M280 160h40v40h-40z"/><path d="M240 160h40v40h-40z"/><path d="M240 200h40v40h-40z"/><path d="M0 320h40v40h-40z"/><path d="M40 320h40v40h-40z"/><path d="M40 360h40v40h-40z"/><path d="M80 360h40v40h-40z"/><path d="M80 400h40v40h-40z"/><path d="M120 400h40v40h-40z"/><path d="M240 360h40v40h-40z"/><path d="M240 400h40v40h-40z"/><path d="M280 400h40v40h-40z"/><path d="M200 400h40v40h-40z"/><path d="M200 440h40v40h-40z"/></g><path d="M40 200h40v80h-40zM240 80h24v80h-24zM200 440h80v24h-80z" fill="#0A0A0A"/></svg>
       </div>
       <div class="ctform">
       <form id="form">
@@ -528,7 +528,7 @@ footer{background:var(--ink);padding:28px max(5vw,16px);display:flex;flex-wrap:w
     </div>
   </section>
 </main>
-<footer><span>Sisyphus Cavity © 2026 · Taiwan · <a href="mailto:sisyphuscavity@gmail.com">sisyphuscavity@gmail.com</a></span><span>Every stone has a cavity.</span></footer>
+<footer data-lead="g"><span>Sisyphus Cavity © 2026 · Taiwan · <a href="mailto:sisyphuscavity@gmail.com">sisyphuscavity@gmail.com</a></span><span>Every stone has a cavity.</span></footer>
 
 <script src="three.min.js"></script>
 <script src="GLTFLoader.js"></script>
@@ -568,7 +568,7 @@ function runIntro(){
   const W=innerWidth,H=innerHeight,cs=Math.max(28,Math.round(W/22));seed=5;
   const cells=blockCells(Math.ceil(W/cs),Math.ceil(H/cs),8,26);
   intro.insertAdjacentHTML('afterbegin',cells.map(([x,y],i)=>{const r=rnd();const cl=r<.10?'px k':r<.18?'px a':'px';return `<i class="${cl}" style="left:${x*cs}px;top:${y*cs}px;width:${cs}px;height:${cs}px;animation-delay:${(i*9+rnd()*300)|0}ms"></i>`}).join(''));
-  const lines=['Every','stone','has a','cavity'];const box=$('itxt');let li=0,ci=0;
+  const lines=['One must','imagine','Sisyphus','happy'];const box=$('itxt');let li=0,ci=0;
   box.innerHTML=lines.map(()=>'<span></span>').join('');const spans=box.querySelectorAll('span');
   const cur='<i class="c"></i>';
   const tick=()=>{if(introDone)return;if(li>=lines.length){spans[3].innerHTML=lines[3]+cur;return}
