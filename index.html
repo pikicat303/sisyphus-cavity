@@ -257,10 +257,8 @@ footer{background:var(--ink);padding:28px max(5vw,16px);display:flex;flex-wrap:w
 #osteps button:hover,#osteps button:focus-visible{background:var(--mint);outline:none}#osteps button:focus-visible{box-shadow:inset 0 0 0 3px var(--ink)}
 #osteps .ds{display:none;grid-column:2;font:400 14px/1.55 "Noto Sans",sans-serif;padding-top:4px}#osteps .ds i{display:block;font:700 12px/1.5 var(--mono);margin-top:6px}
 #osteps [aria-current]{background:var(--aqua)!important}#osteps [aria-current] .ds{display:block}
-.opaper{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) auto;gap:16px 40px;align-items:center;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);padding:24px 0}
-.opaper h3{font:800 22px/1.15 var(--mono);margin:0 0 8px}.opaper p{margin:0}.opaper ol{margin:0;padding-left:1.4em}.opaper li{padding:3px 0}
 #og>.note{grid-column:1/-1;margin:0}
-@media(max-width:900px){#og{grid-template-columns:minmax(0,1fr)}#ostage{height:min(118vw,70svh);min-height:380px}.otabs{width:100%}.otabs .btn{flex:1;justify-content:center}.opaper{grid-template-columns:minmax(0,1fr)}.opaper .btn{justify-self:start}}
+@media(max-width:900px){#og{grid-template-columns:minmax(0,1fr)}#ostage{height:min(118vw,70svh);min-height:380px}.otabs{width:100%}.otabs .btn{flex:1;justify-content:center}}
 @media(max-width:900px){.perf,.bio{grid-template-columns:minmax(0,1fr)}}
 /* intro */
 #intro{position:fixed;inset:0;z-index:20;background:var(--paper) var(--crumple);display:grid;place-items:center;overflow:hidden;transition:clip-path .8s cubic-bezier(.7,0,.2,1)}
@@ -442,16 +440,6 @@ footer{background:var(--ink);padding:28px max(5vw,16px);display:flex;flex-wrap:w
           <label class="opull"><span>TOGETHER</span><input type="range" id="opull" min="0" max="100" value="100" aria-label="Pull the layers apart"><span>APART</span></label>
           <ol id="osteps"></ol>
         </div>
-      </div>
-      <div class="opaper">
-        <div><h3>Build the trick on paper</h3>
-          <p>The falling tooth needs no electronics. Print two A4 pages and try it on a table.</p></div>
-        <ol>
-          <li>Print page 1 on paper and page 2 on transparency film, both at 100%.</li>
-          <li>Cut out both circles. Lay the film on the paper and push a pin through the centre.</li>
-          <li>Hold the film still and turn the paper slowly clockwise.</li>
-        </ol>
-        <a class="btn hot" href="object-paper-test.pdf" download="sisyphus-cavity-paper-test.pdf">DOWNLOAD PDF, 2 PAGES</a>
       </div>
       <p class="note">Concept V2, work in progress. The animation here is a simulation, and sizes, materials and electronics can still change.</p>
     </div>
