@@ -65,7 +65,46 @@ new IntersectionObserver(es=>document.body.classList.toggle('athome',es[es.lengt
 if(!RM){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.remove('wait');e.target.classList.add('go');io.unobserve(e.target)}}),{rootMargin:'0px 0px -12% 0px'});
   $$('.hl').forEach(h=>{if(h.getBoundingClientRect().top>innerHeight){h.classList.add('wait');io.observe(h)}})}
 
-/* manifesto: scroll moves the repeated word and pushes the tooth uphill */
+/* stretching words. In view, a line opens or shuts one or two of its gaps every 0.6 to 0.8 s and never grows past its room.
+   Section headings do it a few times when they arrive (and again under the pointer), then rest. */
+(()=>{
+  const L=[],NB='\u00a0',st=l=>getComputedStyle(l);
+  const cut=e=>{const t=e.textContent;e.classList.add('sx');e.textContent='';for(const c of t){const g=document.createElement('i');g.className='g';g.textContent=c===' '?NB:c;e.appendChild(g)}return [...e.children]};
+  const add=(els,room,few)=>L.push({els,k:els.map(cut),room,few,left:few||Infinity,on:false,open:new Set(),next:0,max:0,at:[]});
+  const h1=document.querySelector('.head'),ov=$$('.ov .l',h1),ln=$$('.l',h1).filter(e=>e.parentElement===h1);
+  h1.setAttribute('aria-label',ln.map(e=>e.textContent).join(' '));
+  ln.forEach((e,i)=>add([e,ov[i]],()=>innerWidth<700?h1.clientWidth:innerWidth*.52));
+  $$('h2').forEach(h=>{const m=h.closest('.mf0'),e=m?h:h.firstElementChild;h.setAttribute('aria-label',e.textContent);
+    add([e],()=>m?m.clientWidth*(m.clientWidth<700?.94:.74):h.clientWidth,7)});
+  $$('.stack .sx,.st .sx').forEach(e=>{const m=e.closest('.mf'),tall=e.closest('.mf0');
+    add([e],()=>m.clientWidth*(tall?(m.clientWidth<700?.94:.62):.95)-(e.getBoundingClientRect().left-m.getBoundingClientRect().left))});
+  if(RM)return;
+  const flip=(l,i)=>{const o=!l.open.has(i);o?l.open.add(i):l.open.delete(i);l.k.forEach(k=>k[i].classList.toggle('o',o))};
+  const size=()=>L.forEach(l=>{const e=l.els[0],k=l.k[0],c=st(e);
+    l.gap=parseFloat(c.fontSize)*parseFloat(c.getPropertyValue('--g'));
+    l.w=k.reduce((a,g)=>a+g.offsetWidth-parseFloat(st(g).paddingRight),0)+parseFloat(c.paddingLeft)+parseFloat(c.paddingRight);
+    l.max=Math.max(0,Math.floor((l.room()-l.w)/l.gap));
+    l.at=k.map((g,i)=>i).filter(i=>i<k.length-1&&k[i].textContent!==NB&&!/[.,]/.test(k[i+1].textContent));
+    [...l.open].slice(l.max).forEach(i=>flip(l,i))});
+  const pick=a=>a[Math.floor(Math.random()*a.length)];
+  const step=l=>{if(!l.max||!l.at.length)return;
+    const want=Math.min(l.max,l.at.length*.75);
+    for(let n=Math.random()<.35?2:1;n--;){const open=[...l.open],shut=l.at.filter(i=>!l.open.has(i));
+      if(open.length&&(open.length>=want||!shut.length||Math.random()<open.length/(want+1)))flip(l,pick(open));else if(shut.length)flip(l,pick(shut))}};
+  let tm=0,rz=0;
+  const tick=()=>{const t=performance.now();let live=false;
+    for(const l of L)if(l.on&&l.left>0){live=true;if(t>=l.next){step(l);l.left--;l.next=t+580+Math.random()*240}}
+    tm=live&&!document.hidden?setTimeout(tick,90):0};
+  const go=()=>{if(!tm)tick()};
+  const io=new IntersectionObserver(es=>{es.forEach(e=>{const l=L.find(l=>l.els[0]===e.target);l.on=e.isIntersecting;
+    if(l.on){if(l.few)l.left=l.few;l.next=performance.now()+Math.random()*500}});go()});
+  (document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{size();
+    L.forEach(l=>{io.observe(l.els[0]);if(l.few)l.els[0].addEventListener('pointerenter',()=>{l.left=l.few;go()})})});
+  addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(size,200)});
+  document.addEventListener('visibilitychange',go);
+})();
+
+/* manifesto: scroll pushes the tooth uphill */
 const mv=$$('[data-p]'),on=new Set();
 const upd=()=>on.forEach(e=>{const r=e.getBoundingClientRect(),p=Math.max(0,Math.min(1,(innerHeight-r.top)/innerHeight));e.style.setProperty('--p',p.toFixed(3))});
 if(RM)mv.forEach(e=>e.style.setProperty('--p',1));else{let q=0;const vo=new IntersectionObserver(es=>{es.forEach(e=>on[e.isIntersecting?'add':'delete'](e.target));upd()});mv.forEach(e=>vo.observe(e));
