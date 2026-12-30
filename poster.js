@@ -59,6 +59,8 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>arts.forEa
 const nr=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('near');nr.unobserve(e.target)}}),{rootMargin:'1200px 0px'});
 ['manifesto','contact','object'].forEach(i=>nr.observe(document.getElementById(i)));
 
+new IntersectionObserver(es=>document.body.classList.toggle('athome',es[es.length-1].isIntersecting),{rootMargin:'-45% 0px 0px 0px'}).observe(document.querySelector('.hero'));
+
 /* bars print themselves once, when they first come into view */
 if(!RM){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.remove('wait');e.target.classList.add('go');io.unobserve(e.target)}}),{rootMargin:'0px 0px -12% 0px'});
   $$('.hl').forEach(h=>{if(h.getBoundingClientRect().top>innerHeight){h.classList.add('wait');io.observe(h)}})}
